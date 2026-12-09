@@ -224,7 +224,7 @@ const techSpecs = [
           </div>
         ))}
         <div class="logo-cell logo-cell--more">
-          <span class="logo-more mono">+ 11<br />more<br />national<br />retailers</span>
+          <span class="logo-more mono">+ 11 more national retailers</span>
         </div>
 
       </div>
@@ -815,35 +815,24 @@ const techSpecs = [
     opacity: 0.9;
   }
 
-  .logo-cell--more {
-    background: var(--slate-900);
-    color: #fff;
-  }
-
   /* the remainder bar spans the full width of the final row, so it reads as a
      deliberate closing row rather than an orphaned tile */
   .logo-cell--more {
     grid-column: 1 / -1;
-    min-height: 56px;
     justify-content: flex-start;
+    min-height: 56px;
     padding-inline: clamp(14px, 1.8vw, 22px);
-  }
-
-  .logo-cell--more .logo-more br {
-    display: none;
-  }
-
-  .logo-cell--more .logo-more {
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
+    background: var(--slate-900);
+    color: #fff;
   }
 
   .logo-more {
-    font-size: 10px;
+    font-size: 10.5px;
     line-height: 1.5;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    text-align: center;
+    text-align: left;
+    white-space: normal;
     color: var(--slate-300);
   }
 
