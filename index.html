@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Allen Solutions — Retail &amp; Ecommerce Fulfillment, Returns, Kitting, Freight</title>
+<meta name="description" content="OAS is a single-source third-party logistics provider in Shakopee, Minnesota. Ecommerce and retail fulfillment, returns and reverse logistics, kitting, print, and freight — under one roof.">
+<meta name="theme-color" content="#0A1117">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Owen Allen Solutions — Beyond Logistics">
+<meta property="og:description" content="Retail-grade fulfillment, returns and reverse logistics from our own facilities in Shakopee, Minnesota.">
+<meta property="og:image" content="assets/img/hero-aisle-1280.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/oas-logo-ink.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Owen Allen Solutions, Inc.",
+  "description": "Third-party logistics provider offering ecommerce and retail fulfillment, returns and reverse logistics, kitting, packaging, print, and freight.",
+  "foundingDate": "2018",
+  "telephone": "+1-763-213-6688",
+  "email": "jesse@owenallensolutions.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2700 4th Avenue East",
+    "addressLocality": "Shakopee",
+    "addressRegion": "MN",
+    "postalCode": "55379",
+    "addressCountry": "US"
+  }
+}
+</script>
+
+<style>
+/* ============================================================
+   TOKENS
+   Palette is derived from the brand: OAS blue #26ABE2 (from the
+   logo), plus the industrial signal colors already present in
+   their own facility photography — racking orange, hazard amber,
+   corrugated kraft, polished concrete.
+   ============================================================ */
+:root{
+  --ink:      #0A1117;
+  --ink-2:    #0E1922;
+  --steel:    #16262F;
+  --steel-2:  #1E323D;
+
+  --paper:    #F6F4EF;
+  --paper-2:  #EDE9DF;
+  --kraft:    #DFD8C9;
+
+  --blue:     #26ABE2;
+  --blue-lt:  #6CC7EE;
+  --blue-dp:  #0E6E9C;
+  --signal:   #E8A93C;
+
+  --muted:    #55656F;
+  --muted-lt: #93A3AE;
+
+  --line:     rgba(10,17,23,.14);
+  --line-dk:  rgba(255,255,255,.13);
+
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --gut: clamp(20px, 5vw, 64px);
+  --maxw: 1280px;
+  --r: 3px;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:clamp(15px, .55vw + 13.5px, 17px);
+  line-height:1.62;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; }
+
+h1,h2,h3,h4{
+  margin:0;
+  font-weight:800;
+  letter-spacing:-.028em;
+  line-height:1.02;
+  text-wrap:balance;
+}
+p{ margin:0; }
+::selection{ background:var(--blue); color:#fff; }
+
+:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.wrap{
+  width:100%;
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gut);
+}
+
+/* mono label utility — used for spec/eyebrow text throughout */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:.85em;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;
+  height:1px;
+  background:var(--blue);
+  flex:none;
+}
+.eyebrow--dk{ color:var(--muted-lt); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.hdr{
+  position:sticky; top:0; z-index:60;
+  background:rgba(10,17,23,0);
+  transition:background .35s var(--ease), box-shadow .35s var(--ease);
+}
+.hdr.is-stuck{
+  background:rgba(10,17,23,.94);
+  backdrop-filter:saturate(140%) blur(14px);
+  box-shadow:0 1px 0 rgba(255,255,255,.09);
+}
+.hdr-in{
+  display:flex; align-items:center; gap:clamp(14px,3vw,44px);
+  height:74px;
+}
+.hdr-logo{ flex:none; display:block; }
+.hdr-logo img{ height:36px; width:auto; transition:height .3s var(--ease); }
+.hdr.is-stuck .hdr-logo img{ height:31px; }
+
+.nav{ display:none; align-items:center; gap:clamp(14px,2vw,30px); margin-left:auto; }
+@media (min-width:900px){ .nav{ display:flex; } }
+.nav a{
+  font-size:14px; font-weight:500; color:rgba(255,255,255,.82);
+  text-decoration:none; padding:12px 0; position:relative; white-space:nowrap;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:7px; height:1.5px;
+  background:var(--blue); transform:scaleX(0); transform-origin:left;
+  transition:transform .28s var(--ease);
+}
+.nav a:hover{ color:#fff; }
+.nav a:hover::after{ transform:scaleX(1); }
+
+.hdr-tel{
+  display:none; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:13px; letter-spacing:.02em;
+  color:#fff; text-decoration:none; white-space:nowrap;
+}
+@media (min-width:1080px){ .hdr-tel{ display:flex; } }
+
+.btn{
+  --bg:var(--blue); --fg:#04131b; --bd:var(--blue);
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:46px; padding:0 22px;
+  background:var(--bg); color:var(--fg);
+  border:1px solid var(--bd); border-radius:var(--r);
+  font-size:14px; font-weight:700; letter-spacing:-.005em;
+  text-decoration:none; cursor:pointer;
+  transition:transform .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+}
+.btn:hover{ transform:translateY(-1px); box-shadow:0 8px 22px -10px rgba(38,171,226,.7); background:var(--blue-lt); }
+.btn:active{ transform:translateY(0); }
+.btn .arw{ transition:transform .22s var(--ease); }
+.btn:hover .arw{ transform:translateX(3px); }
+
+.btn--ghost{ --bg:transparent; --fg:#fff; --bd:rgba(255,255,255,.32); }
+.btn--ghost:hover{ background:rgba(255,255,255,.09); box-shadow:none; }
+.btn--ink{ --bg:var(--ink); --fg:#fff; --bd:var(--ink); }
+.btn--ink:hover{ background:var(--steel); box-shadow:none; }
+.btn--lg{ min-height:54px; padding:0 30px; font-size:15px; }
+.hdr-cta{ display:none; }
+@media (min-width:900px){ .hdr-cta{ display:inline-flex; margin-left:4px; } }
+
+/* mobile menu */
+.burger{
+  margin-left:auto; display:inline-flex; align-items:center; justify-content:center;
+  width:46px; height:46px; background:transparent; border:1px solid rgba(255,255,255,.26);
+  border-radius:var(--r); cursor:pointer; flex:none;
+}
+@media (min-width:900px){ .burger{ display:none; } }
+.burger span{
+  display:block; width:18px; height:1.6px; background:#fff; position:relative;
+  transition:background .2s;
+}
+.burger span::before,.burger span::after{
+  content:""; position:absolute; left:0; width:18px; height:1.6px; background:#fff;
+  transition:transform .3s var(--ease), top .3s var(--ease);
+}
+.burger span::before{ top:-6px; }
+.burger span::after{ top:6px; }
+.burger[aria-expanded="true"] span{ background:transparent; }
+.burger[aria-expanded="true"] span::before{ top:0; transform:rotate(45deg); }
+.burger[aria-expanded="true"] span::after{ top:0; transform:rotate(-45deg); }
+
+.sheet{
+  position:fixed; inset:0; z-index:55;
+  background:var(--ink);
+  padding:92px var(--gut) 40px;
+  display:flex; flex-direction:column;
+  opacity:0; visibility:hidden; transform:translateY(-8px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+}
+.sheet.is-open{ opacity:1; visibility:visible; transform:none; }
+.sheet a.sheet-l{
+  display:flex; align-items:baseline; gap:14px;
+  padding:18px 0; border-bottom:1px solid var(--line-dk);
+  font-size:clamp(24px,7vw,32px); font-weight:700; letter-spacing:-.03em;
+  color:#fff; text-decoration:none;
+}
+.sheet a.sheet-l em{
+  font-family:var(--font-mono); font-style:normal; font-size:11px;
+  letter-spacing:.14em; color:var(--blue); width:2.2em; flex:none;
+}
+.sheet-meta{ margin-top:auto; padding-top:32px; display:grid; gap:14px; }
+.sheet-meta a{ color:#fff; text-decoration:none; font-size:17px; }
+.sheet-meta .m-lab{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted-lt); display:block; margin-bottom:3px;
+}
+
+/* ============================================================
+   HERO  (asymmetric: copy anchors left over a scrim, spec bar below)
+   ============================================================ */
+.hero{
+  position:relative;
+  margin-top:-74px;
+  padding-top:74px;
+  min-height:min(92svh, 820px);
+  display:flex; flex-direction:column;
+  background:var(--ink);
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero-media{ position:absolute; inset:0; z-index:-2; }
+.hero-media img{
+  width:100%; height:100%; object-fit:cover; object-position:62% 50%;
+  filter:saturate(.86) contrast(1.04);
+}
+.hero-media::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(100deg, rgba(10,17,23,.96) 0%, rgba(10,17,23,.90) 34%, rgba(10,17,23,.52) 62%, rgba(10,17,23,.34) 100%),
+    linear-gradient(to top, rgba(10,17,23,.92) 0%, rgba(10,17,23,0) 42%);
+}
+.hero-body{
+  flex:1;
+  display:flex; align-items:center;
+  padding-block:clamp(44px,9vh,86px) clamp(34px,6vh,64px);
+}
+.hero-copy{ max-width:min(760px, 62ch); }
+.hero h1{
+  margin-top:22px;
+  font-size:clamp(36px, 7.1vw, 84px);
+  line-height:1.04;
+  color:#fff;
+  letter-spacing:-.04em;
+}
+.hero h1 .ln{ display:block; }
+.hero h1 .dim{ color:#fff; }
+.hero h1 .dim em{
+  font-style:normal; position:relative; display:inline-block;
+}
+.hero h1 .dim em::after{
+  content:""; position:absolute; left:0; right:0; bottom:-.17em; height:.045em;
+  background:var(--blue); border-radius:2px;
+}
+.hero-sub{
+  margin-top:26px;
+  max-width:56ch;
+  font-size:clamp(16px, 1.1vw + 13px, 19px);
+  line-height:1.6;
+  color:rgba(255,255,255,.80);
+}
+.hero-sub strong{ color:#fff; font-weight:600; }
+.hero-acts{
+  margin-top:36px;
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+}
+@media (max-width:520px){
+  .hero-acts{ display:grid; gap:10px; }
+  .hero-acts .btn{ width:100%; }
+}
+
+/* spec bar — the industrial "nameplate" under the hero */
+.spec{
+  position:relative;
+  border-top:1px solid var(--line-dk);
+  background:rgba(6,12,17,.55);
+  backdrop-filter:blur(6px);
+}
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  background:var(--line-dk);
+}
+@media (min-width:820px){ .spec-grid{ grid-template-columns:repeat(4,1fr); } }
+.spec-cell{
+  background:rgba(10,17,23,.72);
+  padding:20px clamp(16px,2vw,26px) 22px;
+}
+.spec-grid{ border-left:1px solid var(--line-dk); }
+.spec-cell:first-child{ padding-left:0; }
+.spec-n{
+  font-family:var(--font-mono); font-weight:700;
+  font-size:clamp(23px,2.4vw,30px); letter-spacing:-.03em;
+  color:#fff; line-height:1;
+  display:flex; align-items:baseline; gap:2px;
+}
+.spec-n i{ font-style:normal; color:var(--blue); font-size:.66em; }
+.spec-l{
+  margin-top:9px;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.085em;
+  text-transform:uppercase; color:#9FB0BB; line-height:1.45;
+}
+
+/* ============================================================
+   SECTION SHELL
+   ============================================================ */
+.sec{ padding-block:clamp(64px,9vw,124px); }
+.sec--tight{ padding-block:clamp(46px,6vw,76px); }
+.sec--dark{ background:var(--ink); color:#fff; }
+.sec--dark .eyebrow{ color:var(--muted-lt); }
+.sec--paper2{ background:var(--paper-2); }
+.sec--kraft{ background:var(--kraft); }
+
+.sec-h{
+  margin-top:18px;
+  font-size:clamp(29px, 4.4vw, 54px);
+  letter-spacing:-.035em;
+}
+.sec-h .hl{ color:var(--blue-dp); }
+.sec--dark .sec-h .hl{ color:var(--blue); }
+.lead{
+  margin-top:22px; max-width:62ch;
+  font-size:clamp(16px,1vw+13px,18.5px);
+  line-height:1.66; color:var(--muted);
+}
+.sec--dark .lead{ color:rgba(255,255,255,.72); }
+
+/* ============================================================
+   TRUST RAIL  (logo marquee — two opposing rows)
+   ============================================================ */
+.trust{ background:var(--paper-2); padding-block:clamp(38px,5vw,60px) clamp(34px,4.5vw,54px); border-block:1px solid var(--line); }
+.trust-head{
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  gap:10px 24px; margin-bottom:clamp(26px,3.4vw,40px);
+}
+.trust-head h2{
+  font-size:clamp(17px,1.5vw,21px); font-weight:700; letter-spacing:-.02em;
+}
+.trust-head p{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted);
+}
+
+/* equal-cell grid: the cell imposes the rhythm, so each logo's
+   aspect ratio can't break the alignment */
+.logo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+@media (min-width:560px){ .logo-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (min-width:980px){ .logo-grid{ grid-template-columns:repeat(6,1fr); } }
+.logo-cell{
+  background:var(--paper-2);
+  display:flex; align-items:center; justify-content:center;
+  min-height:clamp(66px,7vw,86px);
+  padding:14px clamp(10px,1.4vw,18px);
+}
+.logo-cell img{
+  max-height:clamp(24px,2.4vw,28px);
+  max-width:100%;
+  width:auto; height:auto;
+  object-fit:contain;
+  /* light desaturation keeps the band calm without destroying the
+     legibility of marks that depend on color (Walmart, eBay, Meijer) */
+  filter:grayscale(.4) contrast(1.05);
+  opacity:.85;
+  transition:opacity .25s var(--ease), filter .25s var(--ease);
+}
+/* square marks carry less width, so give them more height to hold
+   the same optical weight as the wide wordmarks beside them */
+.logo-cell img.sq{ max-height:clamp(30px,3vw,34px); }
+/* light-weight / script marks need a size and contrast nudge or they
+   recede against heavy block wordmarks in the same row */
+.logo-cell img.lt{ max-height:clamp(28px,2.9vw,32px); filter:grayscale(.4) contrast(1.3); opacity:.9; }
+.logo-cell:hover img{ opacity:1; filter:none; }
+
+/* ============================================================
+   SPLIT: "the gap was service"
+   ============================================================ */
+.split{
+  display:grid; gap:clamp(34px,5vw,68px);
+  grid-template-columns:1fr;
+  align-items:center;
+}
+@media (min-width:900px){
+  .split{ grid-template-columns:1.08fr .92fr; }
+  .split--rev > .split-media{ order:-1; }
+}
+.pull{
+  margin:26px 0 0;
+  font-size:clamp(20px,2.2vw,27px);
+  font-weight:600; line-height:1.34; letter-spacing:-.024em;
+  color:var(--ink);
+  padding-left:22px;
+  border-left:2px solid var(--blue);
+}
+.pull cite{
+  display:block; margin-top:18px;
+  font-family:var(--font-mono); font-style:normal; font-size:10.5px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.split-media{ position:relative; }
+.split-media img{
+  width:100%; border-radius:var(--r);
+  aspect-ratio: 4 / 3; object-fit:cover;
+}
+.media-tag{
+  position:absolute; left:-1px; bottom:-1px;
+  background:var(--ink); color:#fff;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; padding:9px 14px; border-radius:0 var(--r) 0 var(--r);
+}
+.sec--dark .media-tag{ background:var(--blue); color:#04131b; }
+
+.stats{
+  margin-top:36px; display:grid;
+  grid-template-columns:repeat(2,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line);
+}
+@media (min-width:620px){ .stats{ grid-template-columns:repeat(4,1fr); } }
+.stat{ background:var(--paper); padding:18px 16px 20px; }
+.stat b{
+  display:block; font-size:clamp(21px,2.2vw,26px); letter-spacing:-.035em; line-height:1;
+}
+.stat span{
+  display:block; margin-top:8px; font-family:var(--font-mono); font-size:9.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5;
+}
+
+/* ============================================================
+   CAPABILITIES INDEX  (accordion — no equal-weight card grid)
+   ============================================================ */
+.caps{
+  margin-top:clamp(34px,4.6vw,58px);
+  border-top:1px solid var(--line-dk);
+  --capnum:2.4em;
+  --capgap:clamp(14px,2.4vw,30px);
+}
+.cap{ border-bottom:1px solid var(--line-dk); }
+.cap-btn{
+  width:100%; background:none; border:0; cursor:pointer; text-align:left;
+  display:grid; grid-template-columns:var(--capnum) 1fr auto; align-items:center;
+  gap:var(--capgap);
+  padding:clamp(20px,2.7vw,30px) 0;
+  transition:color .2s var(--ease), padding-left .3s var(--ease);
+}
+.cap-btn:hover{ color:var(--blue-lt); padding-left:10px; }
+.cap-btn:hover .cap-ico{ transform:scale(1.08); }
+.cap-num{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.06em;
+  color:var(--blue); padding-top:.5em;
+}
+.cap-ttl{
+  font-size:clamp(19px,2.35vw,31px); font-weight:700; letter-spacing:-.03em;
+  line-height:1.14; text-wrap:balance;
+}
+.cap-ico{
+  position:relative; width:19px; height:19px; flex:none;
+}
+.cap-ico::before,.cap-ico::after{
+  content:""; position:absolute; background:currentColor;
+  transition:transform .3s var(--ease), opacity .25s var(--ease);
+}
+.cap-ico::before{ left:0; top:9px; width:19px; height:1.6px; }
+.cap-ico::after{ left:9px; top:0; width:1.6px; height:19px; }
+.cap[data-open="true"] .cap-ico::after{ transform:scaleY(0); opacity:0; }
+
+.cap-panel{
+  display:grid; grid-template-rows:0fr;
+  transition:grid-template-rows .42s var(--ease);
+}
+.cap[data-open="true"] .cap-panel{ grid-template-rows:1fr; }
+.cap-panel > div{ overflow:hidden; }
+.cap-body{
+  display:grid; gap:clamp(22px,3vw,42px);
+  grid-template-columns:1fr;
+  padding:0 0 clamp(26px,3.4vw,38px) 0;
+  opacity:0; transform:translateY(6px);
+  transition:opacity .4s var(--ease) .05s, transform .4s var(--ease) .05s;
+}
+.cap[data-open="true"] .cap-body{ opacity:1; transform:none; }
+@media (min-width:820px){
+  .cap-body{ grid-template-columns:1.15fr .85fr; padding-left:calc(var(--capnum) + var(--capgap)); }
+}
+.cap-body p{
+  color:rgba(255,255,255,.72); font-size:clamp(15px,.9vw+13px,17px); line-height:1.68;
+  max-width:60ch;
+}
+.cap-list{
+  margin:18px 0 0; padding:0; list-style:none;
+  display:grid; gap:8px;
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.01em;
+  color:rgba(255,255,255,.74);
+}
+.cap-list li{ display:flex; gap:11px; align-items:baseline; }
+.cap-list li::before{ content:"—"; color:var(--blue); flex:none; }
+.cap-fig{ position:relative; align-self:start; }
+.cap-fig img{
+  width:100%; aspect-ratio:16/11; object-fit:cover;
+  border-radius:var(--r); filter:saturate(.9);
+}
+
+/* ============================================================
+   RETURNS  — process rail
+   ============================================================ */
+.ret-head{
+  display:grid; gap:clamp(24px,4vw,56px); grid-template-columns:1fr; align-items:end;
+}
+@media (min-width:880px){ .ret-head{ grid-template-columns:1.15fr .85fr; } }
+.rail{
+  margin-top:clamp(38px,5vw,62px);
+  display:grid; grid-template-columns:1fr; gap:0;
+  border-top:1px solid var(--line);
+}
+@media (min-width:700px){ .rail{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1040px){ .rail{ grid-template-columns:repeat(5,1fr); } }
+.step{
+  padding:clamp(20px,2.4vw,26px) 0 clamp(20px,2.4vw,26px);
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+@media (min-width:700px) and (max-width:1039px){
+  .step{ padding:26px clamp(14px,2vw,24px) 30px; }
+  .step:nth-child(odd){ border-left:0; padding-left:0; }
+  .step:nth-child(even){ border-left:1px solid var(--line); }
+  .step:nth-child(odd)::before{ left:0; }
+  .step:nth-child(even)::before{ left:clamp(14px,2vw,24px); }
+  .step:last-child{ grid-column:1 / -1; }
+}
+@media (min-width:1040px){
+  .step{ border-bottom:0; border-left:1px solid var(--line); padding:26px clamp(16px,1.9vw,26px) 30px; }
+  .step:first-child{ border-left:0; padding-left:0; }
+}
+.step-n{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em;
+  color:var(--blue-dp); text-transform:uppercase;
+}
+.step h3{
+  margin-top:12px; font-size:clamp(16px,1.5vw,19px); font-weight:700; letter-spacing:-.02em;
+}
+.step p{
+  margin-top:8px; font-size:14px; line-height:1.55; color:var(--muted);
+}
+.step::before{
+  content:""; position:absolute; top:0; left:0; width:30px; height:2px;
+  background:var(--blue);
+}
+@media (min-width:1040px){ .step::before{ left:clamp(14px,1.7vw,22px); } .step:first-child::before{ left:0; } }
+
+.outcome{
+  margin-top:clamp(38px,5vw,58px);
+  display:grid; gap:1px; background:var(--line); border:1px solid var(--line);
+  grid-template-columns:1fr;
+}
+@media (min-width:760px){ .outcome{ grid-template-columns:repeat(3,1fr); } }
+.oc{ background:var(--paper); padding:clamp(20px,2.4vw,28px); }
+.oc h4{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--blue-dp); font-weight:700;
+}
+.oc p{ margin-top:12px; font-size:14.5px; line-height:1.6; color:var(--ink); }
+
+/* ============================================================
+   TECHNOLOGY
+   ============================================================ */
+.tech-grid{
+  margin-top:clamp(32px,4.4vw,54px);
+  display:grid; gap:clamp(28px,3.6vw,48px);
+  grid-template-columns:1fr;
+}
+@media (min-width:880px){ .tech-grid{ grid-template-columns:.85fr 1.15fr; } }
+
+.spec-table{ border-top:1px solid var(--line-dk); }
+.spec-row{
+  display:grid; grid-template-columns:auto 1fr; gap:6px clamp(16px,2.6vw,34px);
+  padding:16px 0; border-bottom:1px solid var(--line-dk);
+  align-items:baseline;
+}
+@media (min-width:560px){ .spec-row{ grid-template-columns:132px 1fr; } }
+.spec-k{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--blue);
+}
+.spec-v{ font-size:15px; line-height:1.5; color:rgba(255,255,255,.84); }
+.spec-v em{ font-style:normal; color:rgba(255,255,255,.52); }
+
+.carts{
+  margin-top:34px;
+  display:flex; flex-wrap:wrap; gap:9px;
+}
+.chip{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.05em;
+  padding:7px 13px; border:1px solid var(--line-dk); border-radius:100px;
+  color:rgba(255,255,255,.72);
+}
+
+/* ============================================================
+   FACILITY / CONTACT
+   ============================================================ */
+.fac{
+  display:grid; gap:clamp(30px,4.4vw,60px); grid-template-columns:1fr;
+  align-items:stretch;
+}
+@media (min-width:900px){ .fac{ grid-template-columns:1fr .82fr; } }
+.addr{
+  margin-top:30px; padding-top:26px; border-top:1px solid var(--line);
+  display:grid; gap:20px; grid-template-columns:1fr;
+  font-size:15px; line-height:1.6;
+}
+@media (min-width:560px){ .addr{ grid-template-columns:repeat(2,1fr); } }
+.addr .k{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--muted); display:block; margin-bottom:6px;
+}
+.addr a{ text-decoration:none; border-bottom:1px solid var(--line); }
+.addr a:hover{ border-color:var(--blue); }
+
+.cta-card{
+  background:var(--ink); color:#fff;
+  padding:clamp(26px,3.6vw,40px);
+  border-radius:var(--r);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.cta-card::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(120% 90% at 100% 0%, rgba(38,171,226,.22), transparent 62%);
+  pointer-events:none;
+}
+.cta-card h3{
+  font-size:clamp(21px,2.2vw,27px); letter-spacing:-.03em; position:relative;
+}
+.cta-card p{
+  margin-top:12px; color:rgba(255,255,255,.72); font-size:14.5px; line-height:1.6;
+  position:relative;
+}
+.cta-card .btn{ margin-top:24px; position:relative; width:100%; }
+.cta-tel{
+  display:block; margin-top:14px; text-align:center; position:relative;
+  font-family:var(--font-mono); font-size:14px; color:rgba(255,255,255,.8);
+  text-decoration:none; padding:10px;
+}
+.cta-tel:hover{ color:#fff; }
+
+/* ---------- contact form ---------- */
+.form{ margin-top:26px; display:grid; gap:14px; position:relative; }
+.fld{ display:grid; gap:7px; }
+.fld label{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:#B9C6CF;
+}
+.fld label .req{ color:var(--blue); margin-left:3px; }
+.fld input,.fld select,.fld textarea{
+  width:100%;
+  background:rgba(255,255,255,.085);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:var(--r);
+  color:#fff;
+  font-family:var(--font-sans); font-size:15px;
+  padding:12px 14px;
+  min-height:48px;
+  transition:border-color .2s var(--ease), background .2s var(--ease);
+  appearance:none;
+}
+.fld textarea{ min-height:96px; resize:vertical; line-height:1.55; }
+.fld select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2393A3AE' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  padding-right:38px;
+}
+.fld select option{ background:var(--ink-2); color:#fff; }
+.fld input::placeholder,.fld textarea::placeholder{ color:rgba(255,255,255,.52); }
+.fld input:hover,.fld select:hover,.fld textarea:hover{ border-color:rgba(255,255,255,.32); }
+.fld input:focus,.fld select:focus,.fld textarea:focus{
+  outline:none; border-color:var(--blue); background:rgba(255,255,255,.09);
+}
+.form-row{ display:grid; gap:14px; grid-template-columns:1fr; }
+@media (min-width:420px){ .form-row{ grid-template-columns:1fr 1fr; } }
+.form-note{
+  font-size:12px; line-height:1.5; color:rgba(255,255,255,.5); margin-top:2px;
+}
+.form-note a{ color:rgba(255,255,255,.78); }
+.hp{ position:absolute; left:-9999px; opacity:0; height:0; width:0; overflow:hidden; }
+
+/* submitted state */
+.form-done{
+  display:none; margin-top:26px; padding:26px 22px;
+  border:1px solid rgba(38,171,226,.45); border-radius:var(--r);
+  background:rgba(38,171,226,.09); text-align:center;
+}
+.form-done.is-on{ display:block; }
+.form-done .tick{
+  width:40px; height:40px; margin:0 auto 14px; border-radius:50%;
+  background:var(--blue); color:#04131b;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; font-weight:800;
+}
+.form-done h4{ font-size:17px; letter-spacing:-.02em; }
+.form-done p{ margin-top:8px; font-size:14px; line-height:1.55; color:rgba(255,255,255,.72); }
+.cta-card.is-sent form{ display:none; }
+.cta-card.is-sent .form-done{ display:block; }
+.cta-card.is-sent{ justify-content:flex-start; }
+.cta-card.is-sent::after{
+  content:"Request another"; display:inline-block; margin-top:18px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--blue); cursor:pointer;
+  border-bottom:1px solid rgba(38,171,226,.4); padding-bottom:3px; width:max-content;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.ftr{ background:var(--ink-2); color:#fff; padding-block:clamp(44px,6vw,70px) 30px; }
+.ftr-grid{
+  display:grid; gap:clamp(30px,4vw,54px); grid-template-columns:1fr;
+  padding-bottom:clamp(34px,4vw,48px); border-bottom:1px solid var(--line-dk);
+}
+@media (min-width:760px){ .ftr-grid{ grid-template-columns:1.3fr 1fr 1fr; } }
+.ftr-logo img{ height:40px; width:auto; }
+.ftr p{ margin-top:18px; color:rgba(255,255,255,.6); font-size:14px; line-height:1.65; max-width:34ch; }
+.ftr-col h4{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted-lt); font-weight:500;
+}
+.ftr-col ul{ margin:16px 0 0; padding:0; list-style:none; display:grid; gap:11px; }
+.ftr-col a{
+  color:rgba(255,255,255,.78); text-decoration:none; font-size:14.5px;
+}
+.ftr-col a:hover{ color:var(--blue); }
+.ftr-btm{
+  padding-top:26px; display:flex; flex-wrap:wrap; gap:14px 26px;
+  align-items:center; justify-content:space-between;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:#858C92;
+}
+.ftr-btm a{ color:inherit; text-decoration:none; border-bottom:1px solid transparent; }
+.ftr-btm a:hover{ border-color:rgba(255,255,255,.35); }
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.rv{ opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.rv.is-in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .rv{ opacity:1; transform:none; transition:none; }
+}
+
+/* skip link */
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--blue); color:#04131b; padding:12px 18px; font-weight:700;
+}
+.skip:focus{ left:12px; top:12px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="hdr-logo" href="#" aria-label="Owen Allen Solutions — home">
+      <img src="assets/oas-logo-white.png" alt="Owen Allen Solutions">
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#why">Why OAS</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#returns">Returns</a>
+      <a href="#technology">Technology</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="hdr-tel" href="tel:+17632136688">763-213-6688</a>
+    <a class="btn hdr-cta" href="#contact">Request a quote<span class="arw" aria-hidden="true">→</span></a>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <a class="sheet-l" href="#why"><em>01</em>Why OAS</a>
+  <a class="sheet-l" href="#capabilities"><em>02</em>Capabilities</a>
+  <a class="sheet-l" href="#returns"><em>03</em>Returns</a>
+  <a class="sheet-l" href="#technology"><em>04</em>Technology</a>
+  <a class="sheet-l" href="#contact"><em>05</em>Contact</a>
+  <div class="sheet-meta">
+    <div>
+      <span class="m-lab">Talk to a human</span>
+      <a href="tel:+17632136688">763-213-6688</a>
+    </div>
+    <div>
+      <span class="m-lab">Email</span>
+      <a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/img/hero-aisle-1920.webp" alt="OAS fulfillment center aisle lined with pallet racking" fetchpriority="high" width="1920" height="1151">
+    </div>
+
+    <div class="hero-body">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--dk">3PL &nbsp;·&nbsp; Shakopee, Minnesota</p>
+          <h1>
+            <span class="ln">Every order.</span>
+            <span class="ln">Every retailer.</span>
+            <span class="ln dim"><em>Every return.</em></span>
+          </h1>
+          <p class="hero-sub">
+            OAS is a single-source 3PL for retail and ecommerce — fulfillment, packaging,
+            kitting, print, freight and reverse logistics, <strong>all under one roof</strong>.
+            You have a problem, we have the solution.
+          </p>
+          <div class="hero-acts">
+            <a class="btn btn--lg" href="#contact">Request a quote<span class="arw" aria-hidden="true">→</span></a>
+            <a class="btn btn--lg btn--ghost" href="#capabilities">See what we run</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div class="wrap">
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-n">50<i>+</i></div>
+            <div class="spec-l">Years combined retail &amp; logistics experience</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n">3</div>
+            <div class="spec-l">Strategically located distribution centers</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n">29</div>
+            <div class="spec-l">Major retailers served</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n">ISO<i>&nbsp;9001:2015</i></div>
+            <div class="spec-l">Certified quality management</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TRUST RAIL ============================ -->
+  <section class="trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <div class="trust-head">
+        <h2 id="trust-h">Retail programs we ship for</h2>
+        <p>Retailer compliance · EDI · drop-ship · marketplace</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="logo-grid">
+        <div class="logo-cell"><img src="assets/logos/walmart-logo.png" alt="Walmart" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/target-logo.png" alt="Target" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/amazon-logo1.png" alt="Amazon" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/costco-logo.png" alt="Costco" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/bestbuy-logo.png" alt="Best Buy" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img class="sq" src="assets/logos/the-home-depot.png" alt="The Home Depot" loading="lazy" width="46" height="46"></div>
+        <div class="logo-cell"><img src="assets/logos/lowes-logo.png" alt="Lowe's" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/macys-logo.png" alt="Macy's" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/meijer-logo.png" alt="Meijer" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/cvs-pharmacy-logo.png" alt="CVS Pharmacy" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/verizon-logo.png" alt="Verizon" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/gamestop-logo.png" alt="GameStop" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/heb-logo.png" alt="H-E-B" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/wayfair.png" alt="Wayfair" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img class="lt" src="assets/logos/fabfitfun-logo.png" alt="FabFitFun" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/sams-club.png" alt="Sam's Club" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/overstock-logo.png" alt="Overstock" loading="lazy" width="150" height="40"></div>
+        <div class="logo-cell"><img src="assets/logos/ebay-logo.png" alt="eBay" loading="lazy" width="150" height="40"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="sec" id="why">
+    <div class="wrap split split--rev">
+      <div>
+        <p class="eyebrow">Why OAS</p>
+        <h2 class="sec-h">The gap in logistics<br>was never rates.<br><span class="hl">It was service.</span></h2>
+
+        <blockquote class="pull">
+          “Owen Allen Solutions was created because we saw a gap in the logistics market —
+          and that was service.”
+          <cite>How OAS started, 2018</cite>
+        </blockquote>
+
+        <p class="lead">
+          You can find competitive rates and decent technology in a lot of places. What's hard
+          to find is a partner who picks up the phone, reads the retailer's routing guide before
+          the first shipment, and tells you what came back in the return before it hits your books.
+        </p>
+        <p class="lead">
+          OAS is a tight team — not a call center with a warehouse attached. Over 50 years of
+          combined experience sits on your account, and this warehouse crew, led by people who
+          have been on the floor for decades, is the reason our clients stay.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><b>2018</b><span>Founded</span></div>
+          <div class="stat"><b>30+</b><span>Years on the warehouse floor</span></div>
+          <div class="stat"><b>2&nbsp;days</b><span>Returns processed &amp; reported</span></div>
+          <div class="stat"><b>3PL</b><span>One source, one invoice</span></div>
+        </div>
+      </div>
+
+      <figure class="split-media" style="margin:0;">
+        <img src="assets/img/team-floor.webp" alt="OAS warehouse staff checking a shipment against a tablet in the Shakopee facility" loading="lazy" width="1600" height="1067">
+        <figcaption class="media-tag">The team · Shakopee</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================ CAPABILITIES ============================ -->
+  <section class="sec sec--dark" id="capabilities">
+    <div class="wrap">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="sec-h">One provider.<br>Five things that usually<br>take five vendors.</h2>
+      <p class="lead">
+        Most brands end up stitching together a fulfillment house, a kitting shop, a printer,
+        a freight broker and a returns processor. Every seam is a place your product gets lost,
+        relabeled late, or billed twice.
+      </p>
+
+      <div class="caps" id="caps">
+
+        <div class="cap" data-open="true">
+          <button class="cap-btn" aria-expanded="true">
+            <span class="cap-num">01</span>
+            <span class="cap-ttl">Ecommerce &amp; retail fulfillment</span>
+            <span class="cap-ico" aria-hidden="true"></span>
+          </button>
+          <div class="cap-panel">
+            <div>
+              <div class="cap-body">
+                <div>
+                  <p>
+                    Same-day fulfillment for D2C orders, plus retail drop-ship and full-truckload
+                    shipments to distribution centers. Every account gets a dedicated team that
+                    actually understands its order profile — not a shared queue. Packaging is
+                    optimized for the cheapest freight that still arrives intact.
+                  </p>
+                  <ul class="cap-list">
+                    <li>Same-day D2C pick, pack and ship</li>
+                    <li>Retail drop-ship to store and to DC</li>
+                    <li>Amazon FBM and marketplace orders</li>
+                    <li>Dedicated account team</li>
+                  </ul>
+                </div>
+                <div class="cap-fig">
+                  <img src="assets/img/handoff.webp" alt="Parcel handoff to a customer" loading="lazy" width="562" height="506">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap" data-open="false">
+          <button class="cap-btn" aria-expanded="false">
+            <span class="cap-num">02</span>
+            <span class="cap-ttl">Retail compliance &amp; routing</span>
+            <span class="cap-ico" aria-hidden="true"></span>
+          </button>
+          <div class="cap-panel">
+            <div>
+              <div class="cap-body">
+                <div>
+                  <p>
+                    Working with the big retailers is a paperwork problem before it's a logistics
+                    problem: routing guides, label specs, pack-out rules, EDI documents. OAS has
+                    run these programs with the largest retailers in North America, and manages
+                    the compliance for you — so a missing ASN doesn't turn into a chargeback
+                    three weeks later.
+                  </p>
+                  <ul class="cap-list">
+                    <li>Routing guide and label compliance</li>
+                    <li>EDI 940 / 945 / 856 / 810 program management</li>
+                    <li>Retailer-specific pack-out rules</li>
+                    <li>Store-level and DC-level shipping</li>
+                  </ul>
+                </div>
+                <div class="cap-fig">
+                  <img src="assets/img/team-floor.webp" alt="OAS team working on the warehouse floor" loading="lazy" width="1600" height="1067">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap" data-open="false">
+          <button class="cap-btn" aria-expanded="false">
+            <span class="cap-num">03</span>
+            <span class="cap-ttl">Returns &amp; reverse logistics</span>
+            <span class="cap-ico" aria-hidden="true"></span>
+          </button>
+          <div class="cap-panel">
+            <div>
+              <div class="cap-body">
+                <div>
+                  <p>
+                    The part most 3PLs decline. OAS runs a proprietary returns system that
+                    captures item-level data on every unit that comes back, then acts on it —
+                    back to stock, reboxed as new, refurbished, liquidated through vetted closeout
+                    channels, or recycled. Returns are processed and reported to you within two
+                    business days.
+                  </p>
+                  <ul class="cap-list">
+                    <li>Item-level handling plans</li>
+                    <li>Fraud reduction and visibility</li>
+                    <li>Refurbish, renew, recycle, resell</li>
+                    <li>Certified destruction available</li>
+                  </ul>
+                </div>
+                <div class="cap-fig">
+                  <img src="assets/img/returns-rma.webp" alt="Returns intake and RMA processing" loading="lazy" width="1200" height="857">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap" data-open="false">
+          <button class="cap-btn" aria-expanded="false">
+            <span class="cap-num">04</span>
+            <span class="cap-ttl">Value-added services &amp; kitting</span>
+            <span class="cap-ico" aria-hidden="true"></span>
+          </button>
+          <div class="cap-panel">
+            <div>
+              <div class="cap-body">
+                <div>
+                  <p>
+                    Dynamic warehouses mean we can take on the awkward jobs. Bundling SKUs,
+                    assembling point-of-sale displays, stickering for a specific retailer,
+                    re-boxing to a clean carton, inserting holiday promos, embroidery, print.
+                    If we genuinely can't do it in house, we'll point you at a partner we trust
+                    rather than pretend.
+                  </p>
+                  <ul class="cap-list">
+                    <li>Kitting, pairing and bundling</li>
+                    <li>POS / pallet display assembly</li>
+                    <li>Price stickering, labeling, barcoding</li>
+                    <li>Reboxing, gift wrap, shrink wrap</li>
+                    <li>Custom print, inserts and packing slips</li>
+                  </ul>
+                </div>
+                <div class="cap-fig">
+                  <img src="assets/img/quality.webp" alt="A kitted gift set packed with kraft filler, ready to ship" loading="lazy" width="600" height="600">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap" data-open="false">
+          <button class="cap-btn" aria-expanded="false">
+            <span class="cap-num">05</span>
+            <span class="cap-ttl">Freight &amp; procurement</span>
+            <span class="cap-ico" aria-hidden="true"></span>
+          </button>
+          <div class="cap-panel">
+            <div>
+              <div class="cap-body">
+                <div>
+                  <p>
+                    Negotiated carrier rates with the majors, passed straight through to you —
+                    plus the ability to bring your inventory to any OAS facility whether it's
+                    domestic or arriving in a container. On the buy side, our volume gets you
+                    better pricing on packaging, marketing materials and office supplies.
+                  </p>
+                  <ul class="cap-list">
+                    <li>Discounted rates: FedEx, UPS, USPS, DHL</li>
+                    <li>FTL / LTL and container freight</li>
+                    <li>Import and export handling</li>
+                    <li>Volume buying on packaging and materials</li>
+                  </ul>
+                </div>
+                <div class="cap-fig">
+                  <img src="assets/img/dock.webp" alt="Outbound freight at the loading dock" loading="lazy" width="560" height="506">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RETURNS ============================ -->
+  <section class="sec sec--paper2" id="returns">
+    <div class="wrap">
+      <div class="ret-head">
+        <div>
+          <p class="eyebrow">Reverse logistics</p>
+          <h2 class="sec-h">Returns aren't a cost center.<br><span class="hl">They're inventory.</span></h2>
+        </div>
+        <p class="lead" style="margin-top:0;">
+          Increasing online sales mean increasing returns — and most of that value gets written
+          off. OAS captures the data at item level, decides fast, and puts the unit back where
+          it earns the most.
+        </p>
+      </div>
+
+      <div class="rail">
+        <div class="step">
+          <div class="step-n">Step 01</div>
+          <h3>Receive &amp; log</h3>
+          <p>Every RMA scanned against its own record, with condition and reason captured on arrival.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">Step 02</div>
+          <h3>Inspect &amp; grade</h3>
+          <p>QC to your specification — tested, graded, photographed where the plan calls for it.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">Step 03</div>
+          <h3>Decide</h3>
+          <p>Item-level handling plan routes each unit to stock, rebox, refurb, liquidate or destroy.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">Step 04</div>
+          <h3>Renew</h3>
+          <p>Re-box, re-label, reprint manuals, harvest good components. Back to new where it can be.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">Step 05</div>
+          <h3>Resell / recycle</h3>
+          <p>Vetted closeout channels that won't undercut your live line — or certified recycling.</p>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="oc">
+          <h4>D2C returns</h4>
+          <p>Tracking number, condition, notes and stated reason on every unit — reported in real time.</p>
+        </div>
+        <div class="oc">
+          <h4>B2B returns</h4>
+          <p>RA numbers, item counts and per-item condition for store and DC returns and refusals.</p>
+        </div>
+        <div class="oc">
+          <h4>Fraud control</h4>
+          <p>Real-time reporting so you can reconcile accounts and keep inventory investment honest.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(34px,4vw,48px); display:flex; flex-wrap:wrap; gap:12px;">
+        <a class="btn btn--ink" href="#contact">Talk through your return volume<span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TECHNOLOGY ============================ -->
+  <section class="sec sec--dark" id="technology">
+    <div class="wrap">
+      <p class="eyebrow">Technology</p>
+      <h2 class="sec-h">Connects to what<br>you already run.</h2>
+
+      <div class="tech-grid">
+        <div>
+          <p class="lead" style="margin-top:0;">
+            Cloud-based, built for integration rather than a portal you have to babysit.
+            Orders come in by API, EDI, SFTP batch — or a spreadsheet, if that's the reality
+            this week.
+          </p>
+          <div class="carts">
+            <span class="chip">Shopify</span>
+            <span class="chip">Magento</span>
+            <span class="chip">Amazon FBM</span>
+            <span class="chip">EDI</span>
+            <span class="chip">REST API</span>
+            <span class="chip">SFTP</span>
+            <span class="chip">Manual upload</span>
+          </div>
+        </div>
+
+        <div class="spec-table">
+          <div class="spec-row">
+            <div class="spec-k">Platform</div>
+            <div class="spec-v">Shipedge warehouse management <em>— cloud WMS</em></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-k">Order intake</div>
+            <div class="spec-v">REST API, EDI, SFTP batch, manual upload</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-k">Carts</div>
+            <div class="spec-v">Shopify, Magento and other major shopping carts</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-k">Marketplaces</div>
+            <div class="spec-v">Amazon FBM and other marketplaces</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-k">Reporting</div>
+            <div class="spec-v">Configurable dashboards and KPI reporting</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-k">Returns</div>
+            <div class="spec-v">Proprietary OAS returns system <em>— item-level</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="sec" id="contact">
+    <div class="wrap fac">
+      <div>
+        <p class="eyebrow">Where to find us</p>
+        <h2 class="sec-h">Shakopee, Minnesota.<br>Shipping everywhere.</h2>
+        <p class="lead">
+          Three strategically located distribution centers cut transit time to your customers.
+          Need importing or exporting? We do that too — give us a call.
+        </p>
+
+        <div class="addr">
+          <div>
+            <span class="k">Headquarters</span>
+            2700 4th Avenue East<br>
+            Shakopee, MN 55379
+          </div>
+          <div>
+            <span class="k">Phone</span>
+            <a href="tel:+17632136688">763-213-6688</a>
+          </div>
+          <div>
+            <span class="k">Email</span>
+            <a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a>
+          </div>
+          <div>
+            <span class="k">Certifications</span>
+            ISO 9001:2015<br>
+            <span style="color:var(--muted); font-size:14px;">BBB accredited business</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cta-card" id="quote">
+        <h3>Tell us what your orders actually look like.</h3>
+        <p>
+          Order volume, SKU count, which retailers you ship to, how many returns you get back.
+          That's enough for us to tell you whether we're the right fit — and what it would cost.
+        </p>
+
+        <form class="form" name="quote" method="POST" data-netlify="true" netlify-honeypot="company-website" action="#quote">
+          <p class="hp">
+            <label>Don't fill this out if you're human: <input name="company-website"></label>
+          </p>
+
+          <div class="form-row">
+            <div class="fld">
+              <label for="f-name">Name<span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="First and last">
+            </div>
+            <div class="fld">
+              <label for="f-company">Company<span class="req">*</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required placeholder="Your brand">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="fld">
+              <label for="f-email">Email<span class="req">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+            </div>
+            <div class="fld">
+              <label for="f-phone">Phone <span style="text-transform:none; letter-spacing:0; color:#7C8A94;">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="763-555-0100">
+            </div>
+          </div>
+
+          <div class="fld">
+            <label for="f-volume">Monthly order volume</label>
+            <select id="f-volume" name="volume">
+              <option value="">Select a range</option>
+              <option>Under 500</option>
+              <option>500 – 2,500</option>
+              <option>2,500 – 10,000</option>
+              <option>10,000+</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="fld">
+            <label for="f-msg">What are you trying to solve?</label>
+            <textarea id="f-msg" name="message" placeholder="Retailers you ship to, SKU count, returns volume, anything with a deadline."></textarea>
+          </div>
+
+          <button class="btn" type="submit">Request a quote<span class="arw" aria-hidden="true">→</span></button>
+          <p class="form-note">
+            Only name, company and email are required. We reply within one business day.
+            Prefer to talk? Call <a href="tel:+17632136688">763-213-6688</a> or email
+            <a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a>.
+          </p>
+        </form>
+
+        <div class="form-done" role="status" aria-live="polite">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h4>Got it — thank you.</h4>
+          <p>We'll come back to you within one business day. If it's urgent, call 763-213-6688.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <div class="ftr-logo">
+          <img src="assets/oas-logo-white.png" alt="Owen Allen Solutions">
+        </div>
+        <p>Beyond logistics. A one-stop third-party logistics provider for retail and ecommerce — fulfillment, packaging, kitting, print, freight and returns.</p>
+      </div>
+
+      <div class="ftr-col">
+        <h4>Capabilities</h4>
+        <ul>
+          <li><a href="#capabilities">Ecommerce fulfillment</a></li>
+          <li><a href="#capabilities">Retail compliance</a></li>
+          <li><a href="#returns">Returns &amp; reverse logistics</a></li>
+          <li><a href="#capabilities">Kitting &amp; value-added</a></li>
+          <li><a href="#capabilities">Freight &amp; procurement</a></li>
+        </ul>
+      </div>
+
+      <div class="ftr-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why OAS</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="tel:+17632136688">763-213-6688</a></li>
+          <li><a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr-btm">
+      <span>© 2026 Owen Allen Solutions, Inc.</span>
+      <span>Shakopee, Minnesota · ISO 9001:2015</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- sticky header state ---------- */
+  var hdr = document.getElementById('hdr');
+  var onScroll = function () {
+    hdr.classList.toggle('is-stuck', window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- mobile sheet ---------- */
+  var burger = document.getElementById('burger');
+  var sheet = document.getElementById('sheet');
+
+  function setSheet(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    sheet.setAttribute('aria-hidden', String(!open));
+    sheet.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', function () {
+    setSheet(burger.getAttribute('aria-expanded') !== 'true');
+  });
+
+  sheet.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setSheet(false); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('is-open')) {
+      setSheet(false);
+      burger.focus();
+    }
+  });
+
+  /* ---------- capability accordion (one open at a time) ---------- */
+  var caps = Array.prototype.slice.call(document.querySelectorAll('#caps .cap'));
+
+  caps.forEach(function (cap) {
+    var btn = cap.querySelector('.cap-btn');
+    btn.addEventListener('click', function () {
+      var willOpen = cap.getAttribute('data-open') !== 'true';
+      caps.forEach(function (other) {
+        var open = other === cap && willOpen;
+        other.setAttribute('data-open', String(open));
+        other.querySelector('.cap-btn').setAttribute('aria-expanded', String(open));
+      });
+    });
+  });
+
+  /* ---------- contact form (demo: intercept, then show success) ---------- */
+  var form = document.querySelector('.form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      // On Netlify the real POST happens because of data-netlify; this
+      // demo keeps the visitor on the page and confirms receipt.
+      var card = form.closest('.cta-card');
+      if (card) {
+        card.classList.add('is-sent');
+        var done = card.querySelector('.form-done');
+        if (done) done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
+  }
+
+  // "Request another" pseudo-link resets the card
+  var ctaCard = document.querySelector('.cta-card');
+  if (ctaCard) {
+    ctaCard.addEventListener('click', function (e) {
+      if (ctaCard.classList.contains('is-sent') && e.target === ctaCard) {
+        ctaCard.classList.remove('is-sent');
+        var f = ctaCard.querySelector('.form');
+        if (f) { f.reset(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.sec-h, .lead, .pull, .split-media, .stats, .caps, .rail, .outcome, .spec-table, .cta-card, .addr, .trust-head');
+  reveals.forEach(function (el) { el.classList.add('rv'); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+})();
+</script>
+</body>
+</html>
