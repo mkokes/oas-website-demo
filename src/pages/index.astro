@@ -4,6 +4,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FulfillmentDiagram from "../components/diagrams/FulfillmentDiagram.astro";
 import EdiComplianceDiagram from "../components/diagrams/EdiComplianceDiagram.astro";
 import KittingAssemblyDiagram from "../components/diagrams/KittingAssemblyDiagram.astro";
+import ReverseLogisticsDiagram from "../components/diagrams/ReverseLogisticsDiagram.astro";
+import FreightDiagram from "../components/diagrams/FreightDiagram.astro";
 import ReturnsRouter from "../components/diagrams/ReturnsRouter.astro";
 import IntegrationHub from "../components/diagrams/IntegrationHub.astro";
 import IsoBadge from "../components/badges/IsoBadge.astro";
@@ -11,8 +13,6 @@ import BbbBadge from "../components/badges/BbbBadge.astro";
 
 import heroImg from "../assets/img/hero-aisle-1920.webp";
 import teamFloor from "../assets/img/team-floor.webp";
-import returnsRma from "../assets/img/returns-rma.webp";
-import dock from "../assets/img/dock.webp";
 
 import walmart from "../assets/logos/walmart-logo.png";
 import target from "../assets/logos/target-logo.png";
@@ -94,9 +94,7 @@ const capabilities = [
       "Refurbish, renew, recycle, resell",
       "Certified destruction available",
     ],
-    photo: returnsRma,
-    photoAlt: "Returns intake and RMA processing at the OAS returns station",
-    caption: "Returns bench · Shakopee",
+    diagram: "returns",
   },
   {
     n: "04",
@@ -121,9 +119,7 @@ const capabilities = [
       "Import and export handling",
       "Volume buying on packaging and materials",
     ],
-    photo: dock,
-    photoAlt: "Inbound container freight alongside the OAS facility",
-    caption: "Inbound freight · port to dock",
+    diagram: "freight",
   },
 ];
 
@@ -230,6 +226,7 @@ const techSpecs = [
         <div class="logo-cell logo-cell--more">
           <span class="logo-more mono">+ 11<br />more<br />national<br />retailers</span>
         </div>
+
       </div>
     </div>
   </section>
@@ -323,20 +320,9 @@ const techSpecs = [
                       {c.diagram === "fulfillment" && <FulfillmentDiagram class="on-dark" />}
                       {c.diagram === "edi" && <EdiComplianceDiagram class="on-dark" />}
                       {c.diagram === "kitting" && <KittingAssemblyDiagram class="on-dark" />}
-                      {c.photo && (
-                        <figure class="cap-photo">
-                          <Image
-                            src={c.photo}
-                            alt={c.photoAlt}
-                            widths={[560, 900, 1200]}
-                            sizes="(max-width: 820px) 100vw, 38vw"
-                            loading="lazy"
-                            format="webp"
-                            quality={82}
-                          />
-                          <figcaption class="media-tag mono">{c.caption}</figcaption>
-                        </figure>
-                      )}
+                      {c.diagram === "returns" && <ReverseLogisticsDiagram class="on-dark" />}
+                      {c.diagram === "freight" && <FreightDiagram class="on-dark" />}
+                      
                     </div>
                   </div>
                 </div>
@@ -834,6 +820,24 @@ const techSpecs = [
     color: #fff;
   }
 
+  /* the remainder bar spans the full width of the final row, so it reads as a
+     deliberate closing row rather than an orphaned tile */
+  .logo-cell--more {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    justify-content: flex-start;
+    padding-inline: clamp(14px, 1.8vw, 22px);
+  }
+
+  .logo-cell--more .logo-more br {
+    display: none;
+  }
+
+  .logo-cell--more .logo-more {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
   .logo-more {
     font-size: 10px;
     line-height: 1.5;
@@ -1114,26 +1118,6 @@ const techSpecs = [
     align-self: start;
   }
 
-  .cap-photo {
-    position: relative;
-    margin: 0;
-  }
-
-  .cap-photo :global(img) {
-    width: 100%;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
-    border-radius: var(--r-md);
-    border: 1px solid var(--dark-border);
-  }
-
-  /* ---------- returns ---------- */
-  .ret-head {
-    display: grid;
-    gap: clamp(24px, 4vw, 56px);
-    grid-template-columns: 1fr;
-    align-items: end;
-  }
 
   @media (min-width: 880px) {
     .ret-head {

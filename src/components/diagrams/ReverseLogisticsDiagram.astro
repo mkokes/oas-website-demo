@@ -1,0 +1,114 @@
+---
+/**
+ * Capability 03 — Returns & reverse logistics.
+ * The loop back: customer → carrier → OAS dock → item-level grading →
+ * one of four dispositions, with the value-recovery split called out.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `rev-${Math.random().toString(36).slice(2, 8)}`;
+
+const dispositions = [
+  { label: "RESTOCK", meta: "SELL AS NEW", y: 118 },
+  { label: "REFURB", meta: "RENEW + REBOX", y: 158 },
+  { label: "LIQUIDATE", meta: "CLOSEOUT", y: 198 },
+  { label: "RECYCLE", meta: "CERTIFIED", y: 238 },
+];
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 320"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Returns and reverse logistics</title>
+  <desc id={`${uid}-d`}>
+    A returned unit travels back from the customer through a carrier to the OAS dock, where it is
+    scanned against its RMA and graded. It is then routed to one of four dispositions: restock,
+    refurbish, liquidate, or certified recycling.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+  </defs>
+
+  <!-- the loop back -->
+  <g>
+    <rect class="node-box" x="8" y="34" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="54">CUSTOMER</text>
+    <text class="lbl-sm" x="20" y="68" opacity="0.7">RETURN INITIATED</text>
+  </g>
+
+  <g>
+    <rect class="node-box" x="8" y="96" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="116">CARRIER</text>
+    <text class="lbl-sm" x="20" y="130" opacity="0.7">INBOUND LANE</text>
+  </g>
+
+  <!-- dock + scan -->
+  <g>
+    <rect class="node-box" x="150" y="60" width="150" height="86" rx="3"></rect>
+    <text class="lbl" x="164" y="80" opacity="0.75">OAS DOCK</text>
+    <text class="lbl code" x="164" y="102">SCAN RMA</text>
+    <text class="lbl-sm" x="164" y="116" opacity="0.7">COUNT · CONDITION · REASON</text>
+    <circle class="pulse-ring" cx="288" cy="74" r="3" fill="var(--brand)"></circle>
+  </g>
+
+  <!-- grading -->
+  <g>
+    <rect class="node-box" x="150" y="168" width="150" height="52" rx="3"></rect>
+    <text class="lbl code" x="164" y="188">GRADE A–D</text>
+    <text class="lbl-sm" x="164" y="202" opacity="0.7">QC TO YOUR SPEC</text>
+    <path class="wire" d="M164 208 H286"></path>
+  </g>
+
+  <!-- wires in -->
+  <path class="wire" d="M112 56 H150" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M112 118 H132 V103 H150" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M225 146 V168" marker-end={`url(#${uid}-arw)`}></path>
+
+  <circle class="pkt d1" r="2.2" style={`offset-path: path('M112 56 H150')`}></circle>
+  <circle class="pkt d2" r="2.2" style={`offset-path: path('M225 146 V168')`}></circle>
+
+  <!-- disposition fan -->
+  <g>
+    <path class="wire" d="M300 194 H338 V126 H366" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M300 194 H338 V166 H366" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M300 194 H338 V206 H366" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M300 194 H338 V246 H366" marker-end={`url(#${uid}-arw)`}></path>
+  </g>
+
+  {
+    dispositions.map((d) => (
+      <g>
+        <rect class="node-box" x="366" y={d.y} width="146" height="30" rx="2" />
+        <text class="lbl code" x="378" y={d.y + 20}>
+          {d.label}
+        </text>
+        <text class="lbl-sm" x="440" y={d.y + 20} opacity="0.65">
+          {d.meta}
+        </text>
+      </g>
+    ))
+  }
+
+  <!-- value recovery note -->
+  <g>
+    <path class="wire" d="M366 300 H150" stroke-dasharray="4 5" marker-end={`url(#${uid}-arw)`}/>
+    <text class="lbl-sm" x="158" y="296" opacity="0.7">VALUE RECOVERED TO INVENTORY</text>
+  </g>
+</svg>

@@ -1,0 +1,126 @@
+---
+/**
+ * Capability 05 — Freight & procurement.
+ * Inbound (container → port → drayage → OAS dock) and outbound
+ * (OAS dock → parcel / LTL / FTL → customer or retail DC), with
+ * the negotiated-rate pass-through called out beneath.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `frt-${Math.random().toString(36).slice(2, 8)}`;
+
+const outbound = [
+  { label: "PARCEL", meta: "FEDEX · UPS · USPS · DHL", y: 40 },
+  { label: "LTL", meta: "CONSOLIDATED", y: 96 },
+  { label: "FTL", meta: "FULL TRUCKLOAD", y: 152 },
+];
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 320"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Inbound and outbound freight</title>
+  <desc id={`${uid}-d`}>
+    Ocean containers move through the port and drayage into the OAS dock. The same dock ships
+    outbound by parcel, LTL or full truckload to customers and retail distribution centres, using
+    negotiated carrier rates.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+  </defs>
+
+  <!-- INBOUND rail -->
+  <text class="lbl" x="8" y="18" opacity="0.6">INBOUND</text>
+
+  <g>
+    <rect class="node-box" x="8" y="30" width="104" height="42" rx="2"></rect>
+    <text class="lbl code" x="20" y="49">CONTAINER</text>
+    <text class="lbl-sm" x="20" y="62" opacity="0.7">ORIGIN PORT</text>
+  </g>
+
+  <g>
+    <rect class="node-box" x="8" y="84" width="104" height="42" rx="2"></rect>
+    <text class="lbl code" x="20" y="103">DRAYAGE</text>
+    <text class="lbl-sm" x="20" y="116" opacity="0.7">PORT → DOOR</text>
+  </g>
+
+  <path class="wire" d="M60 72 V84" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M112 105 H150" marker-end={`url(#${uid}-arw)`}></path>
+
+  <!-- the dock, shared by both flows -->
+  <g>
+    <rect class="node-box" x="150" y="52" width="132" height="96" rx="3"></rect>
+    <text class="lbl" x="164" y="72" opacity="0.75">OAS DOCK</text>
+    <!-- dock doors -->
+    <g opacity="0.6">
+      <rect class="capture" x="164" y="82" width="24" height="26" rx="1"></rect>
+      <rect class="capture" x="194" y="82" width="24" height="26" rx="1"></rect>
+      <rect class="capture" x="224" y="82" width="24" height="26" rx="1"></rect>
+    </g>
+    <text class="lbl-sm" x="164" y="126" opacity="0.7">CROSS-DOCK CAPABLE</text>
+    <circle class="pulse-ring" cx="270" cy="66" r="3" fill="var(--brand)"></circle>
+  </g>
+
+  <circle class="pkt d1" r="2.2" style={`offset-path: path('M112 105 H150')`}></circle>
+
+  <!-- OUTBOUND rail -->
+  <text class="lbl" x="310" y="18" opacity="0.6">OUTBOUND</text>
+
+  {
+    outbound.map((o) => (
+      <g>
+        <rect class="node-box" x="310" y={o.y} width="158" height="38" rx="2" />
+        <text class="lbl code" x="322" y={o.y + 17}>
+          {o.label}
+        </text>
+        <text class="lbl-sm" x="322" y={o.y + 30} opacity="0.68">
+          {o.meta}
+        </text>
+      </g>
+    ))
+  }
+
+  <path class="wire" d="M282 84 H296 V59 H310" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M282 100 H296 V115 H310" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M282 116 H296 V171 H310" marker-end={`url(#${uid}-arw)`}></path>
+
+  <circle class="pkt d2" r="2.2" style={`offset-path: path('M282 84 H296 V59 H310')`}></circle>
+  <circle class="pkt d3" r="2.2" style={`offset-path: path('M282 116 H296 V171 H310')`}></circle>
+
+  <!-- rate pass-through -->
+  <g>
+    <path class="wire" d="M8 208 H512" stroke-dasharray="2 4" opacity="0.5"></path>
+    <text class="lbl" x="8" y="234" opacity="0.7">NEGOTIATED RATES · PASSED THROUGH AT COST</text>
+
+    <g opacity="0.85">
+      <rect class="capture" x="8" y="248" width="92" height="28" rx="1"></rect>
+      <text class="lbl-sm" x="18" y="266">FEDEX</text>
+      <rect class="capture" x="108" y="248" width="80" height="28" rx="1"></rect>
+      <text class="lbl-sm" x="118" y="266">UPS</text>
+      <rect class="capture" x="196" y="248" width="88" height="28" rx="1"></rect>
+      <text class="lbl-sm" x="206" y="266">USPS</text>
+      <rect class="capture" x="292" y="248" width="80" height="28" rx="1"></rect>
+      <text class="lbl-sm" x="302" y="266">DHL</text>
+    </g>
+
+    <text class="lbl-sm" x="392" y="266" opacity="0.6">+ VOLUME BUYING</text>
+    <text class="lbl-sm" x="392" y="282" opacity="0.6">ON MATERIALS</text>
+  </g>
+</svg>
