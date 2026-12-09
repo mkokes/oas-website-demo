@@ -1,0 +1,122 @@
+---
+/**
+ * Capability 02 — Retail compliance & routing.
+ * Retailer PO (EDI 850/940) → routing guide + GS1-128 verification → compliant pallet + ASN 856.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `edi-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 340"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Retail compliance flow</title>
+  <desc id={`${uid}-d`}>
+    A retailer purchase order arrives as EDI 850 or 940, is checked against that retailer's
+    routing guide with GS1-128 label verification, and leaves as a compliant pallet with an ASN 856.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+  </defs>
+
+  <!-- inbound PO -->
+  <g>
+    <rect class="node-box" x="8" y="34" width="120" height="66" rx="3"></rect>
+    <text class="lbl" x="20" y="52" opacity="0.7">RETAILER PO</text>
+    <text class="code" x="20" y="76" font-size="15">EDI 850</text>
+    <text class="lbl-sm" x="20" y="90" opacity="0.65">850 / 940 INBOUND</text>
+  </g>
+
+  <!-- verification gate -->
+  <g>
+    <rect class="node-box" x="176" y="24" width="176" height="86" rx="3"></rect>
+    <text class="lbl" x="190" y="42" opacity="0.7">VERIFY</text>
+    <text class="lbl code" x="190" y="60" font-size="11">ROUTING GUIDE</text>
+    <text class="lbl code" x="190" y="74" font-size="11">GS1-128 LABEL</text>
+    <!-- checklist -->
+    <g class="wire-live" opacity="0.9">
+      <path d="M190 86 l4 4 l7 -8" fill="none" stroke-width="1.6"></path>
+    </g>
+    <text class="lbl-sm" x="208" y="90" opacity="0.7">PACK-OUT OK</text>
+  </g>
+
+  <!-- compliant pallet -->
+  <g>
+    <rect class="node-box" x="390" y="24" width="118" height="86" rx="3"></rect>
+    <text class="lbl code" x="402" y="42">PALLET</text>
+    <!-- pallet grid -->
+    <g opacity="0.55">
+      <rect class="capture" x="402" y="50" width="18" height="14" rx="1"></rect>
+      <rect class="capture" x="424" y="50" width="18" height="14" rx="1"></rect>
+      <rect class="capture" x="446" y="50" width="18" height="14" rx="1"></rect>
+      <rect class="capture" x="402" y="68" width="18" height="14" rx="1"></rect>
+      <rect class="capture" x="424" y="68" width="18" height="14" rx="1"></rect>
+      <rect class="capture" x="446" y="68" width="18" height="14" rx="1"></rect>
+    </g>
+    <text class="lbl-sm" x="402" y="98" opacity="0.7">ASN 856 SENT</text>
+  </g>
+
+  <!-- wires -->
+  <path class="wire" d="M128 67 H176" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M352 67 H390" marker-end={`url(#${uid}-arw)`}></path>
+  <circle class="pkt d1" r="2.5" style={`offset-path: path('M128 67 H176')`}></circle>
+  <circle class="pkt d2" r="2.5" style={`offset-path: path('M352 67 H390')`}></circle>
+
+  <!-- the failure mode this step is designed to prevent -->
+  <g>
+    <path class="wire" d="M264 110 V140" stroke-dasharray="4 5"></path>
+    <text class="lbl-sm" x="270" y="134" opacity="0.75">IF VERIFY FAILS</text>
+
+    <!-- struck-through chargeback target, clearly averted -->
+    <rect
+      class="node-box"
+      x="176"
+      y="148"
+      width="176"
+      height="46"
+      rx="3"
+      stroke-dasharray="3 3"
+      opacity="0.75"
+    ></rect>
+    <text class="lbl code" x="190" y="168" opacity="0.75">CHARGEBACK</text>
+    <text class="lbl-sm" x="190" y="182" opacity="0.65">MISSING ASN · LATE LABEL</text>
+    <path class="wire wire-live" d="M182 143 L346 199" stroke-width="1.6"></path>
+    <text class="lbl code" x="360" y="171" fill="var(--brand)" opacity="1">AVOIDED</text>
+  </g>
+
+  <!-- document stack -->
+  <g opacity="0.8">
+    <rect class="capture" x="8" y="176" width="132" height="26" rx="2"></rect>
+    <text class="lbl-sm" x="18" y="193">810 INVOICE</text>
+    <rect class="capture" x="20" y="208" width="132" height="26" rx="2"></rect>
+    <text class="lbl-sm" x="30" y="225">856 ASN</text>
+    <rect class="capture" x="32" y="240" width="132" height="26" rx="2"></rect>
+    <text class="lbl-sm" x="42" y="257">945 CONFIRM</text>
+  </g>
+
+  <g opacity="0.4">
+    <path class="wire" d="M8 300 H512"></path>
+    <path class="wire" d="M8 296 V304"></path>
+    <path class="wire" d="M512 296 V304"></path>
+    <text class="lbl-sm" x="8" y="318">PO RECEIVED</text>
+    <text class="lbl-sm" x="400" y="318">DC DELIVERED</text>
+  </g>
+</svg>

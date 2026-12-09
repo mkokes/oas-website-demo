@@ -1,0 +1,1496 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FulfillmentDiagram from "../components/diagrams/FulfillmentDiagram.astro";
+import EdiComplianceDiagram from "../components/diagrams/EdiComplianceDiagram.astro";
+import KittingAssemblyDiagram from "../components/diagrams/KittingAssemblyDiagram.astro";
+import ReturnsRouter from "../components/diagrams/ReturnsRouter.astro";
+import IntegrationHub from "../components/diagrams/IntegrationHub.astro";
+import IsoBadge from "../components/badges/IsoBadge.astro";
+import BbbBadge from "../components/badges/BbbBadge.astro";
+
+import heroImg from "../assets/img/hero-aisle-1920.webp";
+import teamFloor from "../assets/img/team-floor.webp";
+import returnsRma from "../assets/img/returns-rma.webp";
+import dock from "../assets/img/dock.webp";
+
+import walmart from "../assets/logos/walmart-logo.png";
+import target from "../assets/logos/target-logo.png";
+import amazon from "../assets/logos/amazon-logo1.png";
+import costco from "../assets/logos/costco-logo.png";
+import bestbuy from "../assets/logos/bestbuy-logo.png";
+import homedepot from "../assets/logos/the-home-depot.png";
+import lowes from "../assets/logos/lowes-logo.png";
+import macys from "../assets/logos/macys-logo.png";
+import meijer from "../assets/logos/meijer-logo.png";
+import cvs from "../assets/logos/cvs-pharmacy-logo.png";
+import verizon from "../assets/logos/verizon-logo.png";
+import gamestop from "../assets/logos/gamestop-logo.png";
+import heb from "../assets/logos/heb-logo.png";
+import wayfair from "../assets/logos/wayfair.png";
+import fabfitfun from "../assets/logos/fabfitfun-logo.png";
+import samsclub from "../assets/logos/sams-club.png";
+import overstock from "../assets/logos/overstock-logo.png";
+import ebay from "../assets/logos/ebay-logo.png";
+
+const tel = "tel:+17632136688";
+const telText = "763-213-6688";
+const email = "jesse@owenallensolutions.com";
+
+/** 18 logos displayed; the hero metric claims 29, so the grid ends with a remainder tile. */
+const logos = [
+  { src: walmart, label: "Walmart", mod: "" },
+  { src: target, label: "Target", mod: "sq" },
+  { src: amazon, label: "Amazon", mod: "" },
+  { src: costco, label: "Costco", mod: "" },
+  { src: bestbuy, label: "Best Buy", mod: "" },
+  { src: homedepot, label: "The Home Depot", mod: "sq" },
+  { src: lowes, label: "Lowe's", mod: "" },
+  { src: macys, label: "Macy's", mod: "" },
+  { src: meijer, label: "Meijer", mod: "" },
+  { src: cvs, label: "CVS Pharmacy", mod: "" },
+  { src: verizon, label: "Verizon", mod: "" },
+  { src: gamestop, label: "GameStop", mod: "" },
+  { src: heb, label: "H-E-B", mod: "" },
+  { src: wayfair, label: "Wayfair", mod: "" },
+  { src: fabfitfun, label: "FabFitFun", mod: "lt" },
+  { src: samsclub, label: "Sam's Club", mod: "" },
+  { src: overstock, label: "Overstock", mod: "" },
+  { src: ebay, label: "eBay", mod: "" },
+];
+
+const capabilities = [
+  {
+    n: "01",
+    title: "Ecommerce & retail fulfillment",
+    body: "Same-day fulfillment for D2C orders, plus retail drop-ship and full-truckload shipments to distribution centers. Every account gets a dedicated team that actually understands its order profile — not a shared queue. Packaging is optimized for the cheapest freight that still arrives intact.",
+    list: [
+      "Same-day D2C pick, pack and ship",
+      "Retail drop-ship to store and to DC",
+      "Amazon FBM and marketplace orders",
+      "Dedicated account team",
+    ],
+    diagram: "fulfillment",
+  },
+  {
+    n: "02",
+    title: "Retail compliance & routing",
+    body: "Working with the big retailers is a paperwork problem before it's a logistics problem: routing guides, label specs, pack-out rules, EDI documents. OAS has run these programs with the largest retailers in North America, and manages the compliance for you — so a missing ASN doesn't turn into a chargeback three weeks later.",
+    list: [
+      "Routing guide and label compliance",
+      "EDI 940 / 945 / 856 / 810 program management",
+      "Retailer-specific pack-out rules",
+      "Store-level and DC-level shipping",
+    ],
+    diagram: "edi",
+  },
+  {
+    n: "03",
+    title: "Returns & reverse logistics",
+    body: "The part most 3PLs decline. OAS runs a proprietary returns system that captures item-level data on every unit that comes back, then acts on it — back to stock, reboxed as new, refurbished, liquidated through vetted closeout channels, or recycled. Returns are processed and reported to you within two business days.",
+    list: [
+      "Item-level handling plans",
+      "Fraud reduction and visibility",
+      "Refurbish, renew, recycle, resell",
+      "Certified destruction available",
+    ],
+    photo: returnsRma,
+    photoAlt: "Returns intake and RMA processing at the OAS returns station",
+    caption: "Returns bench · Shakopee",
+  },
+  {
+    n: "04",
+    title: "Value-added services & kitting",
+    body: "Dynamic warehouses mean we can take on the awkward jobs. Bundling SKUs, assembling point-of-sale displays, stickering for a specific retailer, re-boxing to a clean carton, inserting holiday promos, embroidery, print. If we genuinely can't do it in house, we'll point you at a partner we trust rather than pretend.",
+    list: [
+      "Kitting, pairing and bundling",
+      "POS / pallet display assembly",
+      "Price stickering, labeling, barcoding",
+      "Reboxing, gift wrap, shrink wrap",
+      "Custom print, inserts and packing slips",
+    ],
+    diagram: "kitting",
+  },
+  {
+    n: "05",
+    title: "Freight & procurement",
+    body: "Negotiated carrier rates with the majors, passed straight through to you — plus the ability to bring your inventory to any OAS facility whether it's domestic or arriving in a container. On the buy side, our volume gets you better pricing on packaging, marketing materials and office supplies.",
+    list: [
+      "Discounted rates: FedEx, UPS, USPS, DHL",
+      "FTL / LTL and container freight",
+      "Import and export handling",
+      "Volume buying on packaging and materials",
+    ],
+    photo: dock,
+    photoAlt: "Inbound container freight alongside the OAS facility",
+    caption: "Inbound freight · port to dock",
+  },
+];
+
+const techSpecs = [
+  ["Platform", "Shipedge warehouse management", "cloud WMS"],
+  ["Order intake", "REST API, EDI, SFTP batch, manual upload", ""],
+  ["Carts", "Shopify, Magento and other major shopping carts", ""],
+  ["Marketplaces", "Amazon FBM and other marketplaces", ""],
+  ["Reporting", "Configurable dashboards and KPI reporting", ""],
+  ["Returns", "Proprietary OAS returns system", "item-level"],
+];
+---
+
+<BaseLayout
+  title="Owen Allen Solutions — Retail & Ecommerce Fulfillment, Returns, Kitting, Freight"
+  description="OAS is a single-source third-party logistics provider in Shakopee, Minnesota. Ecommerce and retail fulfillment, returns and reverse logistics, kitting, print, and freight — under one roof."
+>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-media">
+      <Image
+        src={heroImg}
+        alt="OAS fulfillment center aisle lined with pallet racking"
+        widths={[960, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+        quality={82}
+      />
+    </div>
+
+    <div class="hero-body">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--dk">3PL <span aria-hidden="true">·</span> Shakopee, Minnesota</p>
+          <h1>
+            <span class="ln">Every order.</span>
+            <span class="ln">Every retailer.</span>
+            <span class="ln"><em>Every return.</em></span>
+          </h1>
+          <p class="hero-sub">
+            OAS is a single-source 3PL for retail and ecommerce — fulfillment, packaging, kitting,
+            print, freight and reverse logistics, <strong>all under one roof</strong>. You have a
+            problem, we have the solution.
+          </p>
+          <div class="hero-acts">
+            <a class="btn btn--lg" href="#contact">
+              Request a quote<span class="arw" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--lg btn--ghost" href="#capabilities">See what we run</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec">
+      <div class="wrap">
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-n mono">50<i>+</i></div>
+            <div class="spec-l mono">Years combined retail &amp; logistics experience</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n mono">3</div>
+            <div class="spec-l mono">Distribution hubs, HQ in Shakopee, MN</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n mono">29</div>
+            <div class="spec-l mono">Major retailers served</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-n mono">ISO<i>&nbsp;9001:2015</i></div>
+            <div class="spec-l mono">Certified quality management</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TRUST ============================ -->
+  <section class="trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <div class="trust-head">
+        <h2 id="trust-h">Retail programs we ship for</h2>
+        <p class="mono">Retailer compliance · EDI · drop-ship · marketplace</p>
+      </div>
+
+      <div class="logo-grid">
+        {logos.map((l) => (
+          <div class="logo-cell">
+            <Image
+              src={l.src}
+              alt={l.label}
+              class={`logo-img ${l.mod}`}
+              widths={[120, 240]}
+              sizes="(max-width: 560px) 40vw, 150px"
+              loading="lazy"
+              format="webp"
+              quality={90}
+            />
+          </div>
+        ))}
+        <div class="logo-cell logo-cell--more">
+          <span class="logo-more mono">+ 11<br />more<br />national<br />retailers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="sec" id="why">
+    <div class="wrap split split--rev">
+      <div class="rv">
+        <p class="eyebrow">Why OAS</p>
+        <h2 class="sec-h">
+          The gap in logistics<br />was never rates.<br /><span class="hl">It was service.</span>
+        </h2>
+
+        <blockquote class="pull">
+          “Owen Allen Solutions was created because we saw a gap in the logistics market — and that
+          was service.”
+          <cite class="mono">How OAS started, 2018</cite>
+        </blockquote>
+
+        <p class="lead">
+          You can find competitive rates and decent technology in a lot of places. What's hard to
+          find is a partner who picks up the phone, reads the retailer's routing guide before the
+          first shipment, and tells you what came back in the return before it hits your books.
+        </p>
+        <p class="lead">
+          OAS is a tight team — not a call center with a warehouse attached. Over 50 years of
+          combined experience sits on your account, and this warehouse crew, led by people who have
+          been on the floor for decades, is the reason our clients stay.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><b class="mono">2018</b><span class="mono">Founded</span></div>
+          <div class="stat"><b class="mono">30+</b><span class="mono">Years on the warehouse floor</span></div>
+          <div class="stat"><b class="mono">2&nbsp;days</b><span class="mono">Returns processed &amp; reported</span></div>
+          <div class="stat"><b class="mono">3PL</b><span class="mono">One source, one invoice</span></div>
+        </div>
+
+        <div class="badges">
+          <IsoBadge />
+          <BbbBadge />
+        </div>
+      </div>
+
+      <figure class="split-media rv">
+        <Image
+          src={teamFloor}
+          alt="OAS warehouse staff checking a shipment against a tablet in the Shakopee facility"
+          widths={[600, 1200, 1600]}
+          sizes="(max-width: 900px) 100vw, 46vw"
+          loading="lazy"
+          format="webp"
+          quality={82}
+        />
+        <figcaption class="media-tag mono">The team · Shakopee</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================ CAPABILITIES ============================ -->
+  <section class="sec sec--dark" id="capabilities">
+    <div class="wrap">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="sec-h rv">One provider.<br />Five things that usually<br />take five vendors.</h2>
+      <p class="lead rv">
+        Most brands end up stitching together a fulfillment house, a kitting shop, a printer, a
+        freight broker and a returns processor. Every seam is a place your product gets lost,
+        relabeled late, or billed twice.
+      </p>
+
+      <div class="caps" id="caps">
+        {
+          capabilities.map((c, i) => (
+            <div class="cap" data-open={i === 0 ? "true" : "false"}>
+              <button class="cap-btn" aria-expanded={i === 0 ? "true" : "false"}>
+                <span class="cap-num mono">{c.n}</span>
+                <span class="cap-ttl">{c.title}</span>
+                <span class="cap-ico" aria-hidden="true" />
+              </button>
+              <div class="cap-panel">
+                <div>
+                  <div class="cap-body">
+                    <div>
+                      <p>{c.body}</p>
+                      <ul class="cap-list mono">
+                        {c.list.map((li) => (
+                          <li>{li}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="cap-fig">
+                      {c.diagram === "fulfillment" && <FulfillmentDiagram class="on-dark" />}
+                      {c.diagram === "edi" && <EdiComplianceDiagram class="on-dark" />}
+                      {c.diagram === "kitting" && <KittingAssemblyDiagram class="on-dark" />}
+                      {c.photo && (
+                        <figure class="cap-photo">
+                          <Image
+                            src={c.photo}
+                            alt={c.photoAlt}
+                            widths={[560, 900, 1200]}
+                            sizes="(max-width: 820px) 100vw, 38vw"
+                            loading="lazy"
+                            format="webp"
+                            quality={82}
+                          />
+                          <figcaption class="media-tag mono">{c.caption}</figcaption>
+                        </figure>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RETURNS ============================ -->
+  <section class="sec sec--alt" id="returns">
+    <div class="wrap">
+      <div class="ret-head">
+        <div class="rv">
+          <p class="eyebrow">Reverse logistics</p>
+          <h2 class="sec-h">
+            Returns aren't a cost center.<br /><span class="hl">They're inventory.</span>
+          </h2>
+        </div>
+        <p class="lead rv" style="margin-top:0">
+          Increasing online sales mean increasing returns — and most of that value gets written
+          off. OAS captures the data at item level, decides fast, and puts the unit back where it
+          earns the most.
+        </p>
+      </div>
+
+      <ReturnsRouter class="rv" />
+
+      <div class="outcome rv">
+        <div class="oc">
+          <h4 class="mono">D2C returns</h4>
+          <p>
+            Tracking number, condition, notes and stated reason on every unit — reported in real
+            time.
+          </p>
+        </div>
+        <div class="oc">
+          <h4 class="mono">B2B returns</h4>
+          <p>RA numbers, item counts and per-item condition for store and DC returns and refusals.</p>
+        </div>
+        <div class="oc">
+          <h4 class="mono">Fraud control</h4>
+          <p>
+            Real-time reporting so you can reconcile accounts and keep inventory investment honest.
+          </p>
+        </div>
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn btn--dark" href="#contact">
+          Talk through your return volume<span class="arw" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TECHNOLOGY ============================ -->
+  <section class="sec sec--dark" id="technology">
+    <div class="wrap">
+      <p class="eyebrow">Technology</p>
+      <h2 class="sec-h rv">Connects to what<br />you already run.</h2>
+
+      <div class="tech-grid">
+        <div class="rv">
+          <p class="lead" style="margin-top:0">
+            Cloud-based, built for integration rather than a portal you have to babysit. Orders come
+            in by API, EDI, SFTP batch — or a spreadsheet, if that's the reality this week.
+          </p>
+
+          <div class="carts">
+            {["Shopify", "Magento", "Amazon FBM", "EDI", "REST API", "SFTP", "Manual upload"].map(
+              (c) => <span class="chip mono">{c}</span>,
+            )}
+          </div>
+
+          <div class="hub-fig rv">
+            <IntegrationHub class="on-dark" />
+          </div>
+        </div>
+
+        <div class="spec-table rv">
+          {
+            techSpecs.map(([k, v, em]) => (
+              <div class="spec-row">
+                <div class="spec-k mono">{k}</div>
+                <div class="spec-v">
+                  {v} {em && <em>{`— ${em}`}</em>}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="sec" id="contact">
+    <div class="wrap fac">
+      <div class="rv">
+        <p class="eyebrow">Where to find us</p>
+        <h2 class="sec-h">Shakopee, Minnesota.<br />Shipping everywhere.</h2>
+        <p class="lead">
+          Headquartered in Shakopee, MN with two additional partner and regional distribution hubs
+          for faster coast-to-coast transit.
+        </p>
+        {/* TODO: Confirm exact cities/states of the other 2 DCs with client */}
+
+        <div class="addr">
+          <div>
+            <span class="k mono">Headquarters</span>
+            2700 4th Avenue East<br />
+            Shakopee, MN 55379
+          </div>
+          <div>
+            <span class="k mono">Phone</span>
+            <a href={tel}>{telText}</a>
+          </div>
+          <div>
+            <span class="k mono">Email</span>
+            <a href={`mailto:${email}`}>{email}</a>
+          </div>
+          <div>
+            <span class="k mono">Certifications</span>
+            ISO 9001:2015<br />
+            <span class="muted-sm">BBB accredited business</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cta-card rv" id="quote">
+        <h3>Tell us what your orders actually look like.</h3>
+        <p>
+          Order volume, SKU count, which retailers you ship to, how many returns you get back. That's
+          enough for us to tell you whether we're the right fit — and what it would cost.
+        </p>
+
+        <form
+          class="form"
+          name="quote"
+          method="POST"
+          action="https://formsubmit.co/jesse@owenallensolutions.com"
+          novalidate
+        >
+          <input type="hidden" name="_subject" value="Website quote request — OAS" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          {/* honeypot: hidden from sight, from AT, and from the tab order */}
+          <div class="hp" aria-hidden="true">
+            <label for="company-website">Don't fill this out if you're human</label>
+            <input id="company-website" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <div class="fld">
+              <label for="f-name">Name<span class="req">*</span></label>
+              <input
+                id="f-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder="First and last"
+              />
+            </div>
+            <div class="fld">
+              <label for="f-company">Company<span class="req">*</span></label>
+              <input
+                id="f-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                required
+                placeholder="Your brand"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="fld">
+              <label for="f-email">Email<span class="req">*</span></label>
+              <input
+                id="f-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                placeholder="you@company.com"
+              />
+            </div>
+            <div class="fld">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input
+                id="f-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="763-555-0100"
+              />
+            </div>
+          </div>
+
+          <div class="fld">
+            <label for="f-volume">Monthly order volume</label>
+            <select id="f-volume" name="volume">
+              <option value="">Select a range</option>
+              <option>Under 500</option>
+              <option>500 – 2,500</option>
+              <option>2,500 – 10,000</option>
+              <option>10,000+</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="fld">
+            <label for="f-msg">What are you trying to solve?</label>
+            <textarea
+              id="f-msg"
+              name="message"
+              placeholder="Retailers you ship to, SKU count, returns volume, anything with a deadline."
+            ></textarea>
+          </div>
+
+          <button class="btn" type="submit">
+            Request a quote<span class="arw" aria-hidden="true">→</span>
+          </button>
+          <p class="form-note">
+            Only name, company and email are required. We reply within one business day. Prefer to
+            talk? Call <a href={tel}>{telText}</a> or email <a href={`mailto:${email}`}>{email}</a>.
+          </p>
+        </form>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    margin-top: calc(-1 * var(--hdr-h));
+    padding-top: var(--hdr-h);
+    min-height: min(92svh, 820px);
+    display: flex;
+    flex-direction: column;
+    background: var(--slate-900);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .hero-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+    filter: saturate(0.9) contrast(1.04);
+  }
+
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        100deg,
+        rgba(15, 23, 42, 0.96) 0%,
+        rgba(15, 23, 42, 0.9) 34%,
+        rgba(15, 23, 42, 0.52) 62%,
+        rgba(15, 23, 42, 0.34) 100%
+      ),
+      linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0) 42%);
+  }
+
+  .hero-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(44px, 9vh, 86px) clamp(34px, 6vh, 64px);
+  }
+
+  .hero-copy {
+    max-width: min(760px, 62ch);
+  }
+
+  .hero h1 {
+    margin-top: 22px;
+    font-size: clamp(36px, 7.1vw, 84px);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+
+  .hero h1 .ln {
+    display: block;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 em::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.17em;
+    height: 0.045em;
+    background: var(--brand);
+    border-radius: 2px;
+  }
+
+  .hero-sub {
+    margin-top: 26px;
+    max-width: 56ch;
+    font-size: clamp(16px, 1.1vw + 13px, 19px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .hero-sub strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .hero-acts {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  @media (max-width: 520px) {
+    .hero-acts {
+      display: grid;
+      gap: 10px;
+    }
+    .hero-acts .btn {
+      width: 100%;
+    }
+  }
+
+  /* ---------- spec nameplate ---------- */
+  .spec {
+    position: relative;
+    border-top: 1px solid var(--dark-border);
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--dark-border);
+    margin-inline: calc(-1 * clamp(16px, 2vw, 26px));
+  }
+
+  @media (min-width: 820px) {
+    .spec-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .spec-cell {
+    background: var(--slate-900);
+    padding: 20px clamp(16px, 2vw, 26px) 22px;
+  }
+
+  .spec-n {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-size: clamp(23px, 2.4vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .spec-n i {
+    font-style: normal;
+    color: var(--brand);
+    font-size: 0.66em;
+  }
+
+  .spec-l {
+    margin-top: 9px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate-300);
+    line-height: 1.45;
+  }
+
+  /* ---------- trust / logo grid ---------- */
+  .trust {
+    background: var(--white);
+    padding-block: clamp(38px, 5vw, 60px) clamp(34px, 4.5vw, 54px);
+    border-block: 1px solid var(--border);
+  }
+
+  .trust-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-bottom: clamp(24px, 3.2vw, 36px);
+  }
+
+  .trust-head h2 {
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .trust-head p {
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  @media (min-width: 560px) {
+    .logo-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 980px) {
+    .logo-grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .logo-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(66px, 7vw, 86px);
+    padding: 14px clamp(10px, 1.4vw, 18px);
+    background: var(--white);
+  }
+
+  .logo-cell :global(.logo-img) {
+    height: auto;
+    width: auto;
+    max-height: 26px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(0.4) contrast(1.05);
+    opacity: 0.85;
+    transition:
+      opacity var(--dur-fast) var(--ease),
+      filter var(--dur-fast) var(--ease);
+  }
+
+  .logo-cell:hover :global(.logo-img) {
+    opacity: 1;
+    filter: none;
+  }
+
+  .logo-cell :global(.logo-img.sq) {
+    max-height: 32px;
+  }
+
+  .logo-cell :global(.logo-img.lt) {
+    max-height: 30px;
+    filter: grayscale(0.4) contrast(1.3);
+    opacity: 0.9;
+  }
+
+  .logo-cell--more {
+    background: var(--slate-900);
+    color: #fff;
+  }
+
+  .logo-more {
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--slate-300);
+  }
+
+  /* ---------- split / why ---------- */
+  .split {
+    display: grid;
+    gap: clamp(34px, 5vw, 68px);
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+    .split--rev > .split-media {
+      order: -1;
+    }
+  }
+
+  .pull {
+    margin: 26px 0 0;
+    padding-left: 22px;
+    border-left: 2px solid var(--brand);
+    font-size: clamp(19px, 2.1vw, 26px);
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -0.024em;
+    color: var(--text);
+  }
+
+  .pull cite {
+    display: block;
+    margin-top: 18px;
+    font-style: normal;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .split-media {
+    position: relative;
+    margin: 0;
+  }
+
+  .split-media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+  }
+
+  .media-tag {
+    position: absolute;
+    left: -1px;
+    bottom: -1px;
+    padding: 9px 14px;
+    background: var(--slate-900);
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 0 var(--r-sm) 0 var(--r-sm);
+  }
+
+  .sec--dark .media-tag {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  .stats {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  @media (min-width: 620px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .stat {
+    background: var(--white);
+    padding: 18px 16px 20px;
+  }
+
+  .stat b {
+    display: block;
+    font-size: clamp(20px, 2.1vw, 25px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .badges {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 30px;
+  }
+
+  /* ---------- capabilities ---------- */
+  .caps {
+    margin-top: clamp(32px, 4.4vw, 54px);
+    border-top: 1px solid var(--dark-border);
+    --capnum: 2.4em;
+    --capgap: clamp(14px, 2.4vw, 30px);
+  }
+
+  .cap {
+    border-bottom: 1px solid var(--dark-border);
+  }
+
+  .cap-btn {
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--capnum) 1fr auto;
+    align-items: center;
+    gap: var(--capgap);
+    padding: clamp(20px, 2.7vw, 30px) 0;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease),
+      padding-left var(--dur-mid) var(--ease);
+  }
+
+  .cap-btn:hover {
+    color: var(--brand);
+    padding-left: 10px;
+  }
+
+  .cap-num {
+    padding-top: 0.5em;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+  }
+
+  .cap-ttl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(19px, 2.35vw, 31px);
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  .cap-ico {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+
+  .cap-ico::before,
+  .cap-ico::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    transition:
+      transform var(--dur-mid) var(--ease),
+      opacity 0.25s var(--ease);
+  }
+
+  .cap-ico::before {
+    left: 0;
+    top: 9px;
+    width: 19px;
+    height: 1.6px;
+  }
+
+  .cap-ico::after {
+    left: 9px;
+    top: 0;
+    width: 1.6px;
+    height: 19px;
+  }
+
+  .cap[data-open="true"] .cap-ico::after {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  .cap-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.42s var(--ease);
+  }
+
+  .cap[data-open="true"] .cap-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .cap-panel > div {
+    overflow: hidden;
+  }
+
+  .cap-body {
+    display: grid;
+    gap: clamp(22px, 3vw, 42px);
+    grid-template-columns: 1fr;
+    padding: 0 0 clamp(26px, 3.4vw, 38px);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.4s var(--ease) 0.05s,
+      transform 0.4s var(--ease) 0.05s;
+  }
+
+  .cap[data-open="true"] .cap-body {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (min-width: 820px) {
+    .cap-body {
+      /* give the schematic real width — small SVG labels need the room */
+      grid-template-columns: 0.92fr 1.08fr;
+      padding-left: calc(var(--capnum) + var(--capgap));
+    }
+  }
+
+  .cap-body p {
+    max-width: 60ch;
+    font-size: clamp(15px, 0.9vw + 13px, 17px);
+    line-height: 1.68;
+    color: var(--slate-300);
+  }
+
+  .cap-list {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--slate-300);
+  }
+
+  .cap-list li {
+    display: flex;
+    gap: 11px;
+    align-items: baseline;
+  }
+
+  .cap-list li::before {
+    content: "—";
+    color: var(--brand);
+    flex: none;
+  }
+
+  .cap-fig {
+    align-self: start;
+  }
+
+  .cap-photo {
+    position: relative;
+    margin: 0;
+  }
+
+  .cap-photo :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    border-radius: var(--r-md);
+    border: 1px solid var(--dark-border);
+  }
+
+  /* ---------- returns ---------- */
+  .ret-head {
+    display: grid;
+    gap: clamp(24px, 4vw, 56px);
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+
+  @media (min-width: 880px) {
+    .ret-head {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .outcome {
+    margin-top: clamp(32px, 4.2vw, 52px);
+    display: grid;
+    gap: 1px;
+    grid-template-columns: 1fr;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  @media (min-width: 760px) {
+    .outcome {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .oc {
+    background: var(--white);
+    padding: clamp(20px, 2.4vw, 28px);
+  }
+
+  .oc h4 {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-ink);
+  }
+
+  .oc p {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .sec-cta {
+    margin-top: clamp(30px, 3.6vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- technology ---------- */
+  .tech-grid {
+    margin-top: clamp(30px, 4.2vw, 52px);
+    display: grid;
+    gap: clamp(28px, 3.6vw, 48px);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 900px) {
+    .tech-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  .carts {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .chip {
+    padding: 7px 13px;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--r-sm);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--slate-300);
+  }
+
+  .hub-fig {
+    margin-top: 28px;
+    padding: 14px;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .spec-table {
+    border-top: 1px solid var(--dark-border);
+    align-self: start;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px clamp(16px, 2.6vw, 34px);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--dark-border);
+    align-items: baseline;
+  }
+
+  @media (min-width: 560px) {
+    .spec-row {
+      grid-template-columns: 132px 1fr;
+    }
+  }
+
+  .spec-k {
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .spec-v {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .spec-v em {
+    font-style: normal;
+    color: var(--slate-400);
+  }
+
+  /* ---------- contact ---------- */
+  .fac {
+    display: grid;
+    gap: clamp(30px, 4.4vw, 60px);
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  @media (min-width: 900px) {
+    .fac {
+      grid-template-columns: 1fr 0.82fr;
+    }
+  }
+
+  .addr {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 560px) {
+    .addr {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .addr .k {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .addr a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .addr a:hover {
+    border-color: var(--brand);
+  }
+
+  .muted-sm {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(26px, 3.6vw, 40px);
+    background: var(--slate-900);
+    color: #fff;
+    border-radius: var(--r-md);
+  }
+
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(38, 171, 226, 0.2), transparent 62%);
+    pointer-events: none;
+  }
+
+  .cta-card h3 {
+    position: relative;
+    font-size: clamp(21px, 2.2vw, 27px);
+    letter-spacing: -0.03em;
+  }
+
+  .cta-card > p {
+    position: relative;
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--slate-300);
+  }
+
+  /* form */
+  .form {
+    position: relative;
+    margin-top: 26px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .fld {
+    display: grid;
+    gap: 7px;
+  }
+
+  .fld label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate-300);
+  }
+
+  .fld label .req {
+    color: var(--brand);
+    margin-left: 3px;
+  }
+
+  .fld label .opt {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--slate-400);
+  }
+
+  .fld input,
+  .fld select,
+  .fld textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #475569;
+    border-radius: var(--r-sm);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    appearance: none;
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      background var(--dur-fast) var(--ease);
+  }
+
+  .fld textarea {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  .fld select {
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2394A3B8' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .fld select option {
+    background: var(--slate-800);
+    color: #fff;
+  }
+
+  .fld input::placeholder,
+  .fld textarea::placeholder {
+    color: var(--slate-400);
+  }
+
+  .fld input:focus,
+  .fld select:focus,
+  .fld textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .fld input:focus-visible,
+  .fld select:focus-visible,
+  .fld textarea:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 420px) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--slate-400);
+  }
+
+  .form-note a {
+    color: #e2e8f0;
+  }
+
+  /* honeypot: never rendered, never focusable, never announced */
+  .hp {
+    display: none;
+  }
+</style>
+
+<script>
+  // Capability accordion: one panel open at a time.
+  const caps = Array.from(document.querySelectorAll<HTMLElement>("#caps .cap"));
+  caps.forEach((cap) => {
+    const btn = cap.querySelector<HTMLButtonElement>(".cap-btn");
+    btn?.addEventListener("click", () => {
+      const willOpen = cap.dataset.open !== "true";
+      caps.forEach((other) => {
+        const open = other === cap && willOpen;
+        other.dataset.open = String(open);
+        other.querySelector(".cap-btn")?.setAttribute("aria-expanded", String(open));
+      });
+    });
+  });
+
+  // Quote form: validate, then POST to formsubmit.co for real.
+  const form = document.querySelector<HTMLFormElement>(".form");
+  form?.addEventListener("submit", (e) => {
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      form.reportValidity();
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+    }
+  });
+</script>

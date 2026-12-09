@@ -1,0 +1,48 @@
+---
+/**
+ * ISO 9001:2015 certified — monochrome inline SVG badge.
+ * Decorative mark + real text, so the claim is always machine-readable.
+ */
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: cls = "", size = 44 } = Astro.props;
+const uid = `iso-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class:list={["badge", cls]} data-badge="iso">
+  <svg
+    class="badge-mark"
+    width={size}
+    height={size}
+    viewBox="0 0 44 44"
+    role="img"
+    aria-labelledby={`${uid}-t`}
+  >
+    <title id={`${uid}-t`}>ISO 9001:2015 certified</title>
+    <circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"
+    ></circle>
+    <circle
+      cx="22"
+      cy="22"
+      r="16.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      opacity="0.45"
+      stroke-dasharray="2 3"></circle>
+    <!-- tick -->
+    <path
+      d="M14.5 22.5 l5 5 l10.5 -11"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <span class="badge-txt">
+    <span class="badge-k mono" style="display:block">ISO 9001:2015</span>
+    <span class="badge-v">Certified quality management</span>
+  </span>
+</span>

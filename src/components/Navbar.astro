@@ -1,0 +1,334 @@
+---
+/**
+ * Sticky header. Transparent over the hero, solid slate once scrolled.
+ * Below 900px the links collapse into a full-screen sheet.
+ */
+const links = [
+  { href: "#why", label: "Why OAS" },
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#returns", label: "Returns" },
+  { href: "#technology", label: "Technology" },
+  { href: "#contact", label: "Contact" },
+];
+import logoWhite from "../assets/oas-logo-white.png";
+
+const tel = "tel:+17632136688";
+const telText = "763-213-6688";
+---
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="hdr-logo" href="#main" aria-label="Owen Allen Solutions — home">
+      <img src={logoWhite.src} alt="Owen Allen Solutions" width="104" height="36" />
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a class="hdr-tel mono" href={tel}>{telText}</a>
+    <a class="btn hdr-cta" href="#contact">
+      Request a quote<span class="arw" aria-hidden="true">→</span>
+    </a>
+
+    <button
+      class="burger"
+      id="burger"
+      aria-expanded="false"
+      aria-controls="sheet"
+      aria-label="Open menu"
+    >
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  {links.map((l, i) => <a class="sheet-l" href={l.href}><em>{String(i + 1).padStart(2, "0")}</em>{l.label}</a>)}
+  <div class="sheet-meta">
+    <div>
+      <span class="m-lab mono">Talk to a human</span>
+      <a href={tel}>{telText}</a>
+    </div>
+    <div>
+      <span class="m-lab mono">Email</span>
+      <a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: transparent;
+    transition:
+      background var(--dur-mid) var(--ease),
+      box-shadow var(--dur-mid) var(--ease);
+  }
+
+  .hdr.is-stuck {
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: saturate(140%) blur(12px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .hdr-in {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 3vw, 40px);
+    height: var(--hdr-h);
+  }
+
+  .hdr-logo {
+    flex: none;
+    display: block;
+  }
+
+  .hdr-logo img {
+    height: 34px;
+    width: auto;
+    transition: height var(--dur-mid) var(--ease);
+  }
+
+  .hdr.is-stuck .hdr-logo img {
+    height: 30px;
+  }
+
+  .nav {
+    display: none;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+    margin-left: auto;
+  }
+
+  @media (min-width: 900px) {
+    .nav {
+      display: flex;
+    }
+  }
+
+  .nav a {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.84);
+    text-decoration: none;
+    padding: 12px 0;
+    white-space: nowrap;
+  }
+
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    height: 1.5px;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .nav a:hover {
+    color: #fff;
+  }
+
+  .nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .hdr-tel {
+    display: none;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1080px) {
+    .hdr-tel {
+      display: flex;
+    }
+  }
+
+  .hdr-cta {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .hdr-cta {
+      display: inline-flex;
+    }
+  }
+
+  .burger {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+  }
+
+  @media (min-width: 900px) {
+    .burger {
+      display: none;
+    }
+  }
+
+  .burger span {
+    display: block;
+    width: 18px;
+    height: 1.6px;
+    background: #fff;
+    position: relative;
+    transition: background var(--dur-fast);
+  }
+
+  .burger span::before,
+  .burger span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 1.6px;
+    background: #fff;
+    transition:
+      transform var(--dur-mid) var(--ease),
+      top var(--dur-mid) var(--ease);
+  }
+
+  .burger span::before {
+    top: -6px;
+  }
+
+  .burger span::after {
+    top: 6px;
+  }
+
+  .burger[aria-expanded="true"] span {
+    background: transparent;
+  }
+
+  .burger[aria-expanded="true"] span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .burger[aria-expanded="true"] span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* mobile sheet */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: var(--slate-900);
+    padding: 92px var(--gut) 40px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur-mid) var(--ease),
+      transform var(--dur-mid) var(--ease),
+      visibility var(--dur-mid);
+  }
+
+  .sheet.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .sheet-l {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--dark-border);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 7vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .sheet-l em {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--brand);
+    width: 2.2em;
+    flex: none;
+  }
+
+  .sheet-meta {
+    margin-top: auto;
+    padding-top: 32px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .sheet-meta a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+  }
+
+  .sheet-meta .m-lab {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate-400);
+  }
+</style>
+
+<script>
+  const hdr = document.getElementById("hdr");
+  const burger = document.getElementById("burger");
+  const sheet = document.getElementById("sheet");
+
+  const onScroll = () => hdr?.classList.toggle("is-stuck", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  function setSheet(open: boolean) {
+    burger?.setAttribute("aria-expanded", String(open));
+    sheet?.setAttribute("aria-hidden", String(!open));
+    sheet?.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  burger?.addEventListener("click", () =>
+    setSheet(burger.getAttribute("aria-expanded") !== "true"),
+  );
+
+  sheet?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => setSheet(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheet?.classList.contains("is-open")) {
+      setSheet(false);
+      burger?.focus();
+    }
+  });
+</script>

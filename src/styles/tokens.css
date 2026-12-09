@@ -1,0 +1,76 @@
+/* ============================================================
+   OAS design tokens — "Industrial Blueprint meets Modern SaaS"
+   Shipping-label geometry, pallet-grid hairlines, blueprint rules.
+
+   Colour roles are verified against WCAG AA. Measured pairs:
+     text/page 17.06 · muted/page 7.24 · muted/slate-100 6.92
+     text/slate-900 17.06 · slate-300/slate-900 12.02
+     slate-400/slate-800 5.71 · blue/slate-900 6.81
+     blue/slate-800 5.58 · ink-on-blue (CTA) 7.19
+
+   DO NOT pair slate-500 (#64748B) with slate-900: it measures 3.75:1
+   and fails AA. Use slate-400 on dark surfaces instead.
+   ============================================================ */
+:root {
+  /* ---- surfaces: light-first ---- */
+  --paper:        #F8FAFC;
+  --white:        #FFFFFF;
+  --slate-50:     #F8FAFC;
+  --slate-100:    #F1F5F9;
+  --slate-200:    #E2E8F0;
+  --slate-300:    #CBD5E1;
+  --slate-400:    #94A3B8;
+  --slate-500:    #64748B; /* never on slate-900 */
+  --slate-600:    #334155;
+  --slate-700:    #475569;
+  --slate-800:    #1E293B;
+  --slate-900:    #0F172A;
+
+  /* ---- brand ---- */
+  --brand:        #26ABE2; /* accent + CTA fill only */
+  --brand-hover:  #6CC7EE;
+  --brand-ink:    #0E6E9C; /* AA-safe brand text on light */
+  --brand-tint:   rgba(38, 171, 226, 0.08);
+  --on-brand:     #04131B;
+
+  /* ---- semantic ---- */
+  --bg:           var(--paper);
+  --surface:      var(--white);
+  --surface-alt:  var(--slate-100);
+  --text:         var(--slate-900);
+  --text-muted:   var(--slate-700);
+  --border:       var(--slate-200);
+  --border-strong: var(--slate-300);
+
+  --dark-bg:      var(--slate-900);
+  --dark-surface: var(--slate-800);
+  --dark-text:    var(--slate-50);
+  --dark-muted:   var(--slate-300);
+  --dark-border:  #334155;
+  --dark-faint:   var(--slate-400);
+
+  /* ---- type ---- */
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---- geometry: shipping-label scale ---- */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  --rule: 1px solid var(--border);
+  --rule-dark: 1px solid var(--dark-border);
+
+  --maxw: 1280px;
+  --gut: clamp(20px, 5vw, 64px);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 300ms;
+  --dur-slow: 700ms;
+
+  /* sticky header height, used by scroll-margin */
+  --hdr-h: 72px;
+}

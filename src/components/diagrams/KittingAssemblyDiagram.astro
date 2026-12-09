@@ -1,0 +1,134 @@
+---
+/**
+ * Capability 04 — Value-added services & kitting.
+ * Exploded modular diagram: SKUs + print inserts + retailer stickering → assembled POS display / kit.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `kit-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 340"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Kitting and assembly</title>
+  <desc id={`${uid}-d`}>
+    Four components — SKU A, SKU B, a printed insert and a retailer price sticker — are shown
+    exploded along guide lines, converging into an assembled point-of-sale display kit.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+  </defs>
+
+  <!-- exploded parts, left column -->
+  <g>
+    <!-- SKU A -->
+    <rect class="node-box" x="8" y="26" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="46">SKU A</text>
+    <text class="lbl-sm" x="20" y="60" opacity="0.65">COMPONENT</text>
+
+    <!-- SKU B -->
+    <rect class="node-box" x="8" y="86" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="106">SKU B</text>
+    <text class="lbl-sm" x="20" y="120" opacity="0.65">COMPONENT</text>
+
+    <!-- print insert -->
+    <rect class="node-box" x="8" y="146" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="166">INSERT</text>
+    <text class="lbl-sm" x="20" y="180" opacity="0.65">PRINT</text>
+    <!-- page lines -->
+    <g opacity="0.5">
+      <path class="wire" d="M88 156 h14"></path>
+      <path class="wire" d="M88 162 h14"></path>
+      <path class="wire" d="M88 168 h10"></path>
+    </g>
+
+    <!-- retailer sticker -->
+    <rect class="node-box" x="8" y="206" width="104" height="44" rx="2"></rect>
+    <text class="lbl code" x="20" y="226">STICKER</text>
+    <text class="lbl-sm" x="20" y="240" opacity="0.65">RETAILER SPEC</text>
+    <!-- barcode -->
+    <g opacity="0.7">
+      <path class="wire" d="M86 214 v10"></path>
+      <path class="wire" d="M90 214 v10"></path>
+      <path class="wire" d="M95 214 v10"></path>
+      <path class="wire" d="M98 214 v10"></path>
+    </g>
+  </g>
+
+  <!-- convergence guide lines -->
+  <g class="dash" stroke-dasharray="4 5">
+    <path class="wire" d="M112 48 H196" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M112 108 H196" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M112 168 H196" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M112 228 H196" marker-end={`url(#${uid}-arw)`}></path>
+  </g>
+
+  <circle class="pkt d1" r="2.2" style={`offset-path: path('M112 48 H196')`}></circle>
+  <circle class="pkt d2" r="2.2" style={`offset-path: path('M112 168 H196')`}></circle>
+
+  <!-- assembly rail: the four parts converge here, then leave as one kit -->
+  <g>
+    <path class="wire wire-live" d="M196 34 V242"></path>
+    <text
+      class="lbl-sm"
+      x="204"
+      y="150"
+      opacity="0.85"
+      transform="rotate(-90 204 150)"
+      text-anchor="middle">ASSEMBLE</text
+    >
+    <!-- rail to assembled output -->
+    <path class="wire wire-live" d="M196 138 H228" marker-end={`url(#${uid}-arw)`}></path>
+  </g>
+
+  <!-- assembled POS display -->
+  <g>
+    <rect class="node-box" x="228" y="30" width="150" height="140" rx="3"></rect>
+    <text class="lbl" x="242" y="50" opacity="0.8">POS DISPLAY KIT</text>
+
+    <!-- display stack -->
+    <g>
+      <rect class="capture" x="242" y="60" width="122" height="34" rx="1"></rect>
+      <text class="lbl-sm" x="250" y="80" opacity="0.8">SKU A + SKU B</text>
+      <rect class="capture" x="242" y="100" width="122" height="20" rx="1"></rect>
+      <text class="lbl-sm" x="250" y="114" opacity="0.75">INSERT</text>
+      <rect class="capture" x="242" y="126" width="122" height="20" rx="1"></rect>
+      <text class="lbl-sm" x="250" y="140" opacity="0.75">STICKER</text>
+    </g>
+    <path class="wire" d="M242 152 h122"></path>
+    <text class="lbl-sm" x="242" y="164" opacity="0.7">SHIPS AS ONE SKU</text>
+  </g>
+
+  <!-- outbound -->
+  <path class="wire" d="M378 100 H420" marker-end={`url(#${uid}-arw)`}></path>
+  <g>
+    <rect class="node-box" x="424" y="74" width="84" height="52" rx="3"></rect>
+    <text class="lbl code" x="436" y="94">SHIP</text>
+    <text class="lbl-sm" x="436" y="108" opacity="0.65">STORE / D2C</text>
+  </g>
+  <circle class="pkt d3" r="2.2" style={`offset-path: path('M378 100 H420')`}></circle>
+
+  <g opacity="0.4">
+    <path class="wire" d="M8 300 H512"></path>
+    <text class="lbl-sm" x="8" y="318">4 COMPONENTS IN</text>
+    <text class="lbl-sm" x="386" y="318">1 KIT OUT</text>
+  </g>
+</svg>

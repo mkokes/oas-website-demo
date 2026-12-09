@@ -1,0 +1,38 @@
+# robots.txt — demo deployment
+#
+# This is an unsolicited redesign concept for Owen Allen Solutions, not their
+# live site. It is deliberately excluded from all search indexes so it can
+# never be mistaken for, or outrank, the real owenallensolutions.com.
+#
+# Do not change this to Allow without the client's written sign-off.
+
+User-agent: *
+Disallow: /
+
+# Explicitly repeat for the crawlers that honour their own groups.
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Slurp
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Applebot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /

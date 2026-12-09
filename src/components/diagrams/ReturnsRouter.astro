@@ -1,0 +1,516 @@
+---
+/**
+ * Capability 03 / Returns section — interactive returns router.
+ *
+ * A 5-step branching SVG flowchart plus a monospace scan log. Hovering or focusing
+ * a step highlights that path and rewrites the log with a realistic record.
+ * Vanilla JS, no framework. Full keyboard support; respects prefers-reduced-motion.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: cls = "" } = Astro.props;
+const uid = `ret-${Math.random().toString(36).slice(2, 8)}`;
+
+/** Each step owns a lane in the flowchart and a scan-log record. */
+const steps = [
+  {
+    n: "01",
+    title: "Receive & log",
+    body: "Every RMA is scanned against its own record, with condition and reason captured on arrival.",
+    log: "RMA-8841 · RECEIVED · 14 UNITS · CARRIER SCAN OK",
+    // lane geometry
+    y: 40,
+  },
+  {
+    n: "02",
+    title: "Inspect & grade",
+    body: "QC to your specification — tested, graded, photographed where the plan calls for it.",
+    log: "RMA-8841 · SKU-402 · GRADE A · COSMETIC OK",
+    y: 100,
+  },
+  {
+    n: "03",
+    title: "Decide",
+    body: "Item-level handling plan routes each unit to stock, rebox, refurb, liquidate or destroy.",
+    log: "RMA-8841 · SKU-402 · PLAN: REBOX · RESTOCK",
+    y: 160,
+  },
+  {
+    n: "04",
+    title: "Renew",
+    body: "Re-box, re-label, reprint manuals, harvest good components. Restored to new where it can be.",
+    log: "RMA-8841 · SKU-402 · GRADE A · REBOXED",
+    y: 220,
+  },
+  {
+    n: "05",
+    title: "Resell / recycle",
+    body: "Vetted closeout channels that won't undercut your live line — or certified recycling.",
+    log: "RMA-8841 · SKU-402 · GRADE A · AVAILABLE",
+    y: 280,
+  },
+];
+
+const branches = [
+  { label: "RESTOCK", y: 140 },
+  { label: "REFURB", y: 166 },
+  { label: "LIQUIDATE", y: 192 },
+  { label: "DESTROY", y: 218 },
+];
+---
+
+<div class:list={["router", cls]} data-router>
+  <div class="router-grid">
+    <!-- flowchart -->
+    <div class="router-fig">
+      <svg
+        class="dgm"
+        viewBox="0 0 400 340"
+        role="img"
+        aria-labelledby={`${uid}-t ${uid}-d`}
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <title id={`${uid}-t`}>Returns routing flowchart</title>
+        <desc id={`${uid}-d`}>
+          Five sequential handling steps from receive and log through inspect, decide, renew and
+          finally resell or recycle, with three disposition branches at the decide step.
+        </desc>
+
+        <defs>
+          <marker
+            id={`${uid}-arw`}
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.6"></path>
+          </marker>
+        </defs>
+
+        <!-- spine -->
+        <path class="wire" d="M96 56 V300"></path>
+
+        {
+          steps.map((s, i) => (
+            <g class="rt-node" data-step={i}>
+              <circle
+                class="rt-dot"
+                cx="96"
+                cy={s.y + 16}
+                r="13"
+                fill="var(--surface)"
+                stroke="var(--border-strong)"
+                stroke-width="1.5"
+              />
+              <text
+                class="lbl code rt-num"
+                x="96"
+                y={s.y + 20}
+                text-anchor="middle"
+                font-size="10"
+              >
+                {s.n}
+              </text>
+              <rect
+                class="rt-box"
+                x="124"
+                y={s.y}
+                width="150"
+                height="34"
+                rx="2"
+                fill="var(--surface)"
+                stroke="var(--border-strong)"
+                stroke-width="1"
+              />
+              <text class="lbl rt-title" x="136" y={s.y + 21}>
+                {s.title.toUpperCase()}
+              </text>
+            </g>
+          ))
+        }
+
+        <!-- disposition branches off step 03 -->
+        {
+          branches.map((b) => (
+            <g class="rt-branch" data-branch>
+              <path
+                class="wire"
+                d={`M274 176 H288 V${b.y + 8} H306`}
+                marker-end={`url(#${uid}-arw)`}
+              />
+              <text class="rt-branch-lbl" x="292" y={b.y + 4}>
+                {b.label}
+              </text>
+            </g>
+          ))
+        }
+
+        <!-- connector arrows down the spine -->
+        <g opacity="0.5">
+          <path class="wire" d="M96 72 V86" marker-end={`url(#${uid}-arw)`} />
+          <path class="wire" d="M96 132 V146" marker-end={`url(#${uid}-arw)`} />
+          <path class="wire" d="M96 192 V206" marker-end={`url(#${uid}-arw)`} />
+          <path class="wire" d="M96 252 V266" marker-end={`url(#${uid}-arw)`} />
+        </g>
+
+        <!-- packet that travels the spine on hover -->
+        <circle class="rt-pkt" r="3" fill="var(--brand)" cx="96" cy="56" opacity="0"></circle>
+      </svg>
+    </div>
+
+    <!-- steps + scan log -->
+    <div class="router-body">
+      <ol class="rt-list">
+        {
+          steps.map((s, i) => (
+            <li>
+              <button
+                type="button"
+                class="rt-item"
+                data-step-btn={i}
+                aria-pressed={i === 0 ? "true" : "false"}
+              >
+                <span class="rt-item-n mono">{s.n}</span>
+                <span class="rt-item-t">{s.title}</span>
+                <span class="rt-item-b">{s.body}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="rt-log" aria-live="polite" aria-atomic="true">
+        <div class="rt-log-hd">
+          <span class="rt-log-dot" aria-hidden="true"></span>
+          <span class="mono">RETURNS SCAN LOG</span>
+          <span class="rt-log-live mono">DEMO</span>
+        </div>
+        <p class="rt-log-line mono" data-log>
+          {steps[0].log}
+        </p>
+        <p class="rt-log-note mono">SAMPLE RECORD · TWO BUSINESS DAY CLOSE</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .router-grid {
+    display: grid;
+    gap: clamp(24px, 3.4vw, 48px);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .router-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .router-fig {
+    border: var(--rule);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    padding: 14px;
+  }
+
+  .router-fig svg {
+    max-height: 420px;
+  }
+
+  .rt-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--rule);
+  }
+
+  .rt-item {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2.6em 1fr;
+    grid-template-areas: "n t" "n b";
+    gap: 2px 14px;
+    padding: 14px 12px 16px;
+    background: none;
+    border: 0;
+    border-bottom: var(--rule);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+
+  .rt-item-n {
+    grid-area: n;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--brand-ink);
+    padding-top: 2px;
+  }
+
+  .rt-item-t {
+    grid-area: t;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .rt-item-b {
+    grid-area: b;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .rt-item::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-right: 1.5px solid var(--slate-400);
+    border-top: 1.5px solid var(--slate-400);
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+
+  .rt-item:hover::after,
+  .rt-item:focus-visible::after,
+  .rt-item[aria-pressed="true"]::after {
+    opacity: 1;
+  }
+
+  .rt-item:hover {
+    background: var(--brand-tint);
+    cursor: pointer;
+  }
+
+  .rt-item[aria-pressed="true"] {
+    background: var(--brand-tint);
+    box-shadow: inset 2px 0 0 var(--brand);
+  }
+
+  .rt-item[aria-pressed="true"] .rt-item-n {
+    font-weight: 700;
+  }
+
+  /* scan log */
+  .rt-log {
+    margin-top: 18px;
+    border: 1px solid var(--slate-800);
+    border-radius: var(--r-md);
+    background: var(--slate-900);
+    padding: 14px 16px 16px;
+  }
+
+  .rt-log-hd {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--slate-300);
+    text-transform: uppercase;
+  }
+
+  .rt-log-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand);
+    flex: none;
+  }
+
+  .rt-log-live {
+    margin-left: auto;
+    color: var(--brand);
+    letter-spacing: 0.16em;
+  }
+
+  .rt-log-line {
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--slate-50);
+    word-break: break-word;
+    min-height: 2.6em;
+  }
+
+  .rt-log-note {
+    margin-top: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--slate-400);
+  }
+
+  /* flowchart states */
+  .rt-box,
+  .rt-dot {
+    transition:
+      stroke var(--dur-fast) var(--ease),
+      fill var(--dur-fast) var(--ease);
+  }
+
+  .rt-title {
+    transition: fill var(--dur-fast) var(--ease);
+    fill: var(--text);
+  }
+
+  .rt-node[data-active="true"] .rt-box {
+    stroke: var(--brand);
+    stroke-width: 2;
+    fill: var(--brand-tint);
+  }
+
+  .rt-node[data-active="true"] .rt-dot {
+    stroke: var(--brand);
+    stroke-width: 2;
+    fill: var(--brand);
+  }
+
+  .rt-node[data-active="true"] .rt-num {
+    fill: var(--on-brand);
+  }
+
+  .rt-node[data-active="true"] .rt-title {
+    fill: var(--brand-ink);
+    font-weight: 700;
+  }
+
+  .rt-branch-lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    fill: var(--text-muted);
+    transition: fill var(--dur-fast) var(--ease);
+  }
+
+  .rt-branch[data-active="true"] path {
+    stroke: var(--brand);
+    stroke-width: 1.8;
+  }
+
+  .rt-branch[data-active="true"] text {
+    fill: var(--brand-ink);
+  }
+
+  .rt-pkt.is-run {
+    opacity: 1;
+    animation: rt-travel 1.1s var(--ease) forwards;
+  }
+
+  @keyframes rt-travel {
+    from {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(214px);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-pkt.is-run {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  /* focus visibility inside the svg tiles */
+  .rt-item:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+  }
+</style>
+
+<script>
+  // Vanilla, no framework. One listener per step button; hover is a bonus.
+  const root = document.querySelector<HTMLElement>("[data-router]");
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-step-btn]"));
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>(".rt-node[data-step]"));
+    const branches = Array.from(root.querySelectorAll<SVGGElement>("[data-branch]"));
+    const logLine = root.querySelector<HTMLElement>("[data-log]");
+    const packet = root.querySelector<SVGCircleElement>(".rt-pkt");
+
+    const logs = [
+      "RMA-8841 · RECEIVED · 14 UNITS · CARRIER SCAN OK",
+      "RMA-8841 · SKU-402 · GRADE A · COSMETIC OK",
+      "RMA-8841 · SKU-402 · PLAN: REBOX · RESTOCK",
+      "RMA-8841 · SKU-402 · GRADE A · REBOXED",
+      "RMA-8841 · SKU-402 · GRADE A · AVAILABLE",
+    ];
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let current = 0;
+
+    function select(index: number) {
+      if (index === current) return;
+      current = index;
+
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
+      nodes.forEach((n) => n.setAttribute("data-active", String(Number(n.dataset.step) === index)));
+
+      // the three disposition branches belong to step 03
+      branches.forEach((b) => b.setAttribute("data-active", String(index === 2)));
+
+      if (logLine) logLine.textContent = logs[index];
+
+      if (packet && !reduce) {
+        packet.classList.remove("is-run");
+        // force reflow so the animation restarts
+        void packet.getBoundingClientRect();
+        packet.classList.add("is-run");
+      }
+    }
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("click", () => select(i));
+      btn.addEventListener("mouseenter", () => select(i));
+      btn.addEventListener("focus", () => select(i));
+      // arrow keys move between steps
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = Math.min(i + 1, buttons.length - 1);
+          buttons[next].focus();
+          select(next);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = Math.max(i - 1, 0);
+          buttons[prev].focus();
+          select(prev);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          buttons[0].focus();
+          select(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          buttons[buttons.length - 1].focus();
+          select(buttons.length - 1);
+        }
+      });
+    });
+
+    // initial paint
+    nodes.forEach((n) => n.setAttribute("data-active", String(Number(n.dataset.step) === 0)));
+  }
+</script>

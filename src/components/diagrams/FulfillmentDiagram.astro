@@ -1,0 +1,119 @@
+---
+/**
+ * Capability 01 — Ecommerce & retail fulfillment.
+ * Order intake → pick & pack → dim-weight parcel or LTL pallet.
+ * Pure inline SVG so it scales, themes with currentColor, and can animate.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `ful-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 340"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Fulfillment flow</title>
+  <desc id={`${uid}-d`}>
+    An order arrives by API or EDI, is picked and packed at a station, weighed and dimensioned,
+    then split into a parcel lane or an LTL pallet lane for dispatch.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+    <path id={`${uid}-p1`} d="M104 62 H150"></path>
+    <path id={`${uid}-p2`} d="M300 62 H346"></path>
+    <path id={`${uid}-p3`} d="M436 92 V132 H300 V150"></path>
+  </defs>
+
+  <!-- stage 01: order intake -->
+  <g>
+    <rect class="node-box" x="8" y="38" width="96" height="48" rx="3"></rect>
+    <text class="lbl code" x="20" y="58">ORDER</text>
+    <text class="lbl-sm" x="20" y="72" opacity="0.7">API · EDI · CSV</text>
+    <circle class="pulse-ring" cx="94" cy="50" r="3" fill="var(--brand)"></circle>
+  </g>
+
+  <!-- stage 02: pick and pack -->
+  <g>
+    <rect class="node-box" x="150" y="30" width="150" height="64" rx="3"></rect>
+    <text class="lbl code" x="164" y="52">PICK &amp; PACK</text>
+    <!-- pallet grid motif -->
+    <g opacity="0.5">
+      <path class="wire" d="M164 60 H286"></path>
+      <path class="wire" d="M164 70 H286"></path>
+      <path class="wire" d="M205 60 V82"></path>
+      <path class="wire" d="M246 60 V82"></path>
+    </g>
+    <text class="lbl-sm" x="164" y="88" opacity="0.7">SAME-DAY · DEDICATED TEAM</text>
+  </g>
+
+  <!-- stage 03: dim weight -->
+  <g>
+    <rect class="node-box" x="346" y="30" width="90" height="64" rx="3"></rect>
+    <text class="lbl code" x="358" y="52">DIM</text>
+    <text class="lbl-sm" x="358" y="66" opacity="0.7">WEIGHT</text>
+    <!-- caliper glyph -->
+    <path class="wire wire-live" d="M358 76 H424"></path>
+    <path class="wire" d="M358 72 V80"></path>
+    <path class="wire" d="M424 72 V80"></path>
+  </g>
+
+  <!-- branch: parcel vs LTL -->
+  <g>
+    <rect class="node-box" x="196" y="150" width="150" height="46" rx="3"></rect>
+    <text class="lbl code" x="210" y="170">PARCEL</text>
+    <text class="lbl-sm" x="210" y="184" opacity="0.7">FEDEX · UPS · USPS · DHL</text>
+  </g>
+
+  <g>
+    <rect class="node-box" x="196" y="214" width="150" height="46" rx="3"></rect>
+    <text class="lbl code" x="210" y="234">LTL / FTL</text>
+    <text class="lbl-sm" x="210" y="248" opacity="0.7">TO RETAIL DC</text>
+  </g>
+
+  <!-- outbound markers -->
+  <g opacity="0.75">
+    <path class="wire" d="M346 173 H418" marker-end={`url(#${uid}-arw)`}></path>
+    <path class="wire" d="M346 237 H418" marker-end={`url(#${uid}-arw)`}></path>
+    <text class="lbl-sm" x="424" y="176">D2C</text>
+    <text class="lbl-sm" x="424" y="240">B2B</text>
+  </g>
+
+  <!-- connective wires -->
+  <use href={`#${uid}-p1`} class="wire" marker-end={`url(#${uid}-arw)`}></use>
+  <use href={`#${uid}-p2`} class="wire" marker-end={`url(#${uid}-arw)`}></use>
+  <use href={`#${uid}-p3`} class="wire dash" stroke-dasharray="4 5"></use>
+
+  <!-- travelling data packets -->
+  <circle class="pkt d1" r="2.5" style={`offset-path: path('M104 62 H150')`}></circle>
+  <circle class="pkt d2" r="2.5" style={`offset-path: path('M300 62 H346')`}></circle>
+  <circle class="pkt d3" r="2.5" style={`offset-path: path('M436 92 V132 H300 V150')`}></circle>
+
+  <!-- foot rule, blueprint style -->
+  <g opacity="0.4">
+    <path class="wire" d="M8 300 H512"></path>
+    <path class="wire" d="M8 296 V304"></path>
+    <path class="wire" d="M176 296 V304"></path>
+    <path class="wire" d="M344 296 V304"></path>
+    <path class="wire" d="M512 296 V304"></path>
+    <text class="lbl-sm" x="8" y="318">RECEIVE</text>
+    <text class="lbl-sm" x="176" y="318">FULFILL</text>
+    <text class="lbl-sm" x="344" y="318">CONSOLIDATE</text>
+  </g>
+</svg>

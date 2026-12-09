@@ -1,0 +1,140 @@
+---
+import "../styles/global.css";
+import heroOg from "../assets/img/hero-aisle-1920.webp";
+import favicon from "../assets/oas-logo-ink.png";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+
+/** Base-aware asset helper so nothing breaks under /oas-website-demo/. */
+const asset = (p: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${p.replace(/^\//, "")}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "@id": "https://www.owenallensolutions.com/#organization",
+  name: "Owen Allen Solutions, Inc.",
+  alternateName: "OAS",
+  description:
+    "Third-party logistics provider offering ecommerce and retail fulfillment, returns and reverse logistics, kitting, packaging, print, and freight.",
+  foundingDate: "2018",
+  telephone: "+1-763-213-6688",
+  email: "jesse@owenallensolutions.com",
+  url: "https://www.owenallensolutions.com/",
+  logo: "https://www.owenallensolutions.com/wp-content/uploads/2021/03/OAS-Color-BLUE-BG.png",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "2700 4th Avenue East",
+    addressLocality: "Shakopee",
+    addressRegion: "MN",
+    postalCode: "55379",
+    addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 44.7819,
+    longitude: -93.5269,
+  },
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "Country", name: "Canada" },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Third-party logistics services",
+    itemListElement: [
+      "Ecommerce fulfillment",
+      "Retail drop-ship and compliance",
+      "Returns and reverse logistics",
+      "Kitting and value-added assembly",
+      "Freight and procurement",
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  },
+  knowsAbout: [
+    "3PL",
+    "EDI 850",
+    "EDI 856",
+    "EDI 940",
+    "GS1-128",
+    "reverse logistics",
+    "dim weight",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F172A" />
+
+    {/* Demo build: keep this concept out of every index. Remove only with client sign-off. */}
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(heroOg.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={favicon.src} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Reveal-on-scroll + diagram activation, one observer for the page.
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const targets = document.querySelectorAll<HTMLElement>(".rv, .dgm");
+
+      if (!("IntersectionObserver" in window) || reduce) {
+        targets.forEach((el) => el.classList.add("is-in"));
+        document.querySelectorAll<SVGElement>(".dgm").forEach((d) => d.classList.add("is-live"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const en of entries) {
+              if (!en.isIntersecting) continue;
+              const el = en.target as HTMLElement;
+              if (el.classList.contains("dgm")) el.classList.add("is-live");
+              else el.classList.add("is-in");
+              io.unobserve(el);
+            }
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.1 },
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

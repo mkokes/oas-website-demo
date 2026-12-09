@@ -1,0 +1,126 @@
+---
+/**
+ * Technology section — integration hub.
+ * Order sources (Shopify, Amazon FBM, Retail EDI, SFTP/CSV) → Shipedge WMS + OAS Returns
+ * → outbound (parcel carriers, retail DCs).
+ * Pure inline SVG; hub lanes highlight on IntersectionObserver in the parent page.
+ */
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+const uid = `hub-${Math.random().toString(36).slice(2, 8)}`;
+
+const sources = [
+  { label: "SHOPIFY", meta: "CART API", y: 34 },
+  { label: "AMAZON FBM", meta: "MARKETPLACE", y: 96 },
+  { label: "RETAIL EDI", meta: "850 · 940", y: 158 },
+  { label: "SFTP / CSV", meta: "BATCH", y: 220 },
+];
+
+const outputs = [
+  { label: "PARCEL", meta: "FEDEX · UPS · USPS", y: 92 },
+  { label: "RETAIL DC", meta: "COMPLIANT PALLET", y: 170 },
+];
+---
+
+<svg
+  class:list={["dgm", cls]}
+  viewBox="0 0 520 300"
+  role="img"
+  aria-labelledby={`${uid}-t ${uid}-d`}
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id={`${uid}-t`}>Integration hub</title>
+  <desc id={`${uid}-d`}>
+    Four order sources feed the Shipedge warehouse management system and the OAS returns system;
+    both then route outbound to parcel carriers and retail distribution centers.
+  </desc>
+
+  <defs>
+    <marker
+      id={`${uid}-arw`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,1 L9,5 L0,9 z" fill="currentColor" opacity="0.55"></path>
+    </marker>
+  </defs>
+
+  <!-- inbound sources -->
+  {
+    sources.map((s) => (
+      <g>
+        <rect class="node-box" x="8" y={s.y} width="132" height="42" rx="2" />
+        <text class="lbl code" x="20" y={s.y + 19}>
+          {s.label}
+        </text>
+        <text class="lbl-sm" x="20" y={s.y + 32} opacity="0.65">
+          {s.meta}
+        </text>
+      </g>
+    ))
+  }
+
+  <!-- inbound wires, converging on the hub -->
+  {
+    sources.map((s) => (
+      <path
+        class="wire"
+        d={`M140 ${s.y + 21} H196`}
+        marker-end={`url(#${uid}-arw)`}
+      />
+    ))
+  }
+  <circle class="pkt d1" r="2.2" style="offset-path: path('M140 55 H196')"></circle>
+  <circle class="pkt d3" r="2.2" style="offset-path: path('M140 179 H196')"></circle>
+
+  <!-- hub: WMS + returns -->
+  <g>
+    <rect class="node-box" x="196" y="26" width="132" height="112" rx="3"></rect>
+    <text class="lbl" x="210" y="46" opacity="0.7">WAREHOUSE</text>
+    <text class="lbl code" x="210" y="64">SHIPEDGE</text>
+    <text class="lbl-sm" x="210" y="78" opacity="0.65">CLOUD WMS</text>
+    <path class="wire" d="M210 88 H314"></path>
+    <text class="lbl code" x="210" y="106">OAS RETURNS</text>
+    <text class="lbl-sm" x="210" y="120" opacity="0.65">PROPRIETARY</text>
+    <circle class="pulse-ring" cx="314" cy="40" r="3" fill="var(--brand)"></circle>
+  </g>
+
+  <!-- hub to outputs -->
+  <path class="wire" d="M328 84 H372 V113 H396" marker-end={`url(#${uid}-arw)`}></path>
+  <path class="wire" d="M328 112 H360 V191 H396" marker-end={`url(#${uid}-arw)`}></path>
+  <circle class="pkt d2" r="2.2" style="offset-path: path('M328 84 H372 V113 H396')"></circle>
+
+  <!-- outbound -->
+  {
+    outputs.map((o) => (
+      <g>
+        <rect class="node-box" x="400" y={o.y} width="112" height="42" rx="2" />
+        <text class="lbl code" x="412" y={o.y + 19}>
+          {o.label}
+        </text>
+        <text class="lbl-sm" x="412" y={o.y + 32} opacity="0.65">
+          {o.meta}
+        </text>
+      </g>
+    ))
+  }
+
+  <!-- reporting loop back -->
+  <path
+    class="wire dash"
+    d="M456 212 V250 H262 V138"
+    stroke-dasharray="4 5"
+    marker-end={`url(#${uid}-arw)`}
+  />
+  <text class="lbl-sm" x="270" y="264" opacity="0.6">KPI REPORTING LOOP</text>
+
+  <g opacity="0.4">
+    <path class="wire" d="M8 282 H512" stroke-dasharray="2 4"></path>
+  </g>
+</svg>
