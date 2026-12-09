@@ -329,14 +329,16 @@ p{ margin:0; }
   grid-template-columns:repeat(2,1fr);
   gap:1px;
   background:var(--line-dk);
+  /* bleed the grid outward by the cell padding so every cell can share
+     identical padding while the first number still aligns with the
+     headline above it */
+  margin-inline:calc(-1 * clamp(16px,2vw,26px));
 }
 @media (min-width:820px){ .spec-grid{ grid-template-columns:repeat(4,1fr); } }
 .spec-cell{
   background:rgba(10,17,23,.72);
   padding:20px clamp(16px,2vw,26px) 22px;
 }
-.spec-grid{ border-left:1px solid var(--line-dk); }
-.spec-cell:first-child{ padding-left:0; }
 .spec-n{
   font-family:var(--font-mono); font-weight:700;
   font-size:clamp(23px,2.4vw,30px); letter-spacing:-.03em;
