@@ -735,31 +735,6 @@ p{ margin:0; }
 .form-note a{ color:rgba(255,255,255,.78); }
 .hp{ position:absolute; left:-9999px; opacity:0; height:0; width:0; overflow:hidden; }
 
-/* submitted state */
-.form-done{
-  display:none; margin-top:26px; padding:26px 22px;
-  border:1px solid rgba(38,171,226,.45); border-radius:var(--r);
-  background:rgba(38,171,226,.09); text-align:center;
-}
-.form-done.is-on{ display:block; }
-.form-done .tick{
-  width:40px; height:40px; margin:0 auto 14px; border-radius:50%;
-  background:var(--blue); color:#04131b;
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px; font-weight:800;
-}
-.form-done h4{ font-size:17px; letter-spacing:-.02em; }
-.form-done p{ margin-top:8px; font-size:14px; line-height:1.55; color:rgba(255,255,255,.72); }
-.cta-card.is-sent form{ display:none; }
-.cta-card.is-sent .form-done{ display:block; }
-.cta-card.is-sent{ justify-content:flex-start; }
-.cta-card.is-sent::after{
-  content:"Request another"; display:inline-block; margin-top:18px;
-  font-family:var(--font-mono); font-size:11px; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--blue); cursor:pointer;
-  border-bottom:1px solid rgba(38,171,226,.4); padding-bottom:3px; width:max-content;
-}
-
 /* ============================================================
    FOOTER
    ============================================================ */
@@ -1311,9 +1286,12 @@ p{ margin:0; }
           That's enough for us to tell you whether we're the right fit — and what it would cost.
         </p>
 
-        <form class="form" name="quote" method="POST" data-netlify="true" netlify-honeypot="company-website" action="#quote">
+        <form class="form" name="quote" method="POST" action="https://formsubmit.co/jesse@owenallensolutions.com" novalidate>
+          <input type="hidden" name="_subject" value="Website quote request — OAS">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <p class="hp">
-            <label>Don't fill this out if you're human: <input name="company-website"></label>
+            <label>Don't fill this out if you're human: <input name="_honey"></label>
           </p>
 
           <div class="form-row">
@@ -1362,13 +1340,7 @@ p{ margin:0; }
             <a href="mailto:jesse@owenallensolutions.com">jesse@owenallensolutions.com</a>.
           </p>
         </form>
-
-        <div class="form-done" role="status" aria-live="polite">
-          <div class="tick" aria-hidden="true">✓</div>
-          <h4>Got it — thank you.</h4>
-          <p>We'll come back to you within one business day. If it's urgent, call 763-213-6688.</p>
-        </div>
-      </aside>
+</aside>
     </div>
   </section>
 
@@ -1467,31 +1439,22 @@ p{ margin:0; }
     });
   });
 
-  /* ---------- contact form (demo: intercept, then show success) ---------- */
+  /* ---------- quote form: validate, then post for real ---------- */
   var form = document.querySelector('.form');
   if (form) {
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      // On Netlify the real POST happens because of data-netlify; this
-      // demo keeps the visitor on the page and confirms receipt.
-      var card = form.closest('.cta-card');
-      if (card) {
-        card.classList.add('is-sent');
-        var done = card.querySelector('.form-done');
-        if (done) done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.reportValidity();
+        return;
       }
-    });
-  }
-
-  // "Request another" pseudo-link resets the card
-  var ctaCard = document.querySelector('.cta-card');
-  if (ctaCard) {
-    ctaCard.addEventListener('click', function (e) {
-      if (ctaCard.classList.contains('is-sent') && e.target === ctaCard) {
-        ctaCard.classList.remove('is-sent');
-        var f = ctaCard.querySelector('.form');
-        if (f) { f.reset(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      // Valid: let the native POST to formsubmit.co go through.
+      // That forwards the submission to the OAS inbox, so the demo
+      // form genuinely delivers rather than faking a success state.
+      var btn = form.querySelector('button[type=submit]');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
       }
     });
   }
